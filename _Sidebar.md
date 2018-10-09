@@ -6,4 +6,5 @@ Setup / Usage
   - [[Docker Demo]]
 - [[IIIF Features]]
 - [[Plugins]]
+- [[Caching]]
 - [[Development Guide]]
