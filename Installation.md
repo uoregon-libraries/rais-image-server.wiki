@@ -5,34 +5,28 @@ RAIS is most easily installed by using Docker.  If you choose to install
 manually, please use the Dockerfile for reference, as maintaining a separate
 "manual install" process has proven problematic in the past.
 
-- Install [Docker CE](https://docs.docker.com/install/) and
-  [Compose](https://docs.docker.com/compose/install/).
+Pre-requisites
+---
 
-Grab the RAIS repository:
+1. Install [Docker CE](https://docs.docker.com/install/) and [Compose](https://docs.docker.com/compose/install/).
+2. Grab the RAIS repository:
+   ```bash
+   git clone git@github.com:uoregon-libraries/rais-image-server.git
+   cd rais-image-server
+   ```
+3. Consider creating a `.env` file to set up various RAIS environment variables
+   you might want.  For example:
+   ```bash
+   URL=http://mydemo.university.edu
+   RAIS_LOGLEVEL=DEBUG
+   RAIS_S3CACHE=/var/tmp/rais
+   RAIS_S3ZONE=us-west-2
+   RAIS_S3BUCKET=mydemo-testfiles
+   RAIS_TILECACHELEN=1000
+   ```
 
-```bash
-git clone git@github.com:uoregon-libraries/rais-image-server.git
-cd rais-image-server
-```
-
-Consider creating a `.env` file to set up various RAIS environment variables
-you might want.  For example:
-
-```bash
-URL=http://mydemo.university.edu
-RAIS_LOGLEVEL=DEBUG
-RAIS_S3CACHE=/var/tmp/rais
-RAIS_S3ZONE=us-west-2
-RAIS_S3BUCKET=mydemo-testfiles
-RAIS_TILECACHELEN=1000
-```
-
-Note that specific build and production environments can be found in the docker
-files and the Makefile's `docker` target, which may be useful for manual
-installation.  [docker/README.md](docker/README.md) describes this in a little
-more detail.
-
-### Dockerhub
+Dockerhub
+---
 
 If you pull RAIS from [Dockerhub](https://hub.docker.com/r/uolibraries/rais/),
 please note that you'll be getting the latest *stable* version.  It may not
@@ -75,3 +69,14 @@ after that it will be cached locally.
 
 Once the container has been created, it can then be started and stopped via the
 usual docker commands.
+
+Local Image
+---
+
+You can also build an image locally via `make docker`.  This can take some time, but
+can be helpful if you need to manually build the codebase for development or if
+you simply want to use a branch other than master.
+
+The image you build will be named "uolibraries/rais:latest-indev".  Use that
+instead of "uolibraries/rais" in the commands above, and make sure you use a
+docker-compose override that specifies that image.
