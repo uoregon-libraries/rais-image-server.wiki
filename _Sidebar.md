@@ -1,6 +1,3 @@
-Setup / Usage
----
-
 - [[Home]]
 - General Setup
   - [[Installation]]
