@@ -27,7 +27,7 @@ Massive changes:
 - The docker-compose setup is now far more generalizable
 - For those wanting to test out plugins, there are various docker-compose
   examples you can string together.  For instance:
-      docker-compose -f docker-compose.yml -f docker-compose.s3.yml
+  `docker-compose -f docker-compose.yml -f docker-compose.s3.yml`
 - Major rewrite in IIIF URL parsing to improve how errors are reported when a
   request cannot be handled.  Instead of just knowing the URL was invalid, you
   can now see things like "invalid quality" if "default" were misspelled to
