@@ -7,4 +7,5 @@
 - [[Known Limitations]]
 - [[Plugins]]
 - [[Caching]]
+- [[Release Notes]]
 - [[Development Guide]]
