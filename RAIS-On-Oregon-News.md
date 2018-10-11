@@ -8,9 +8,10 @@ are small and high-quality, but tend to be very slow to decode, making them
 impossible to use for pan-and-zoom software (like Open Seadragon) in any
 real-time capacity.  Until RAIS.
 
-The Historic Oregon Newspapers site receives anywhere from 2 to 4 million tile
-requests per month, and response time is rarely above 500ms per tile.  It can
-handle dozens of concurrent requests with minimal performance penalties.
+The Historic Oregon Newspapers site receives anywhere from 50,000 to 100,000
+tile requests per day, and response time is rarely above 500ms per tile.  It
+can handle a dozen concurrent requests and still respond in under 1s per tile
+most of the time.
 
 As of late 2018, we have about a million JP2 images, which take up roughly 4
 terabytes and are mounted from external network storage.  Our back-end is very
