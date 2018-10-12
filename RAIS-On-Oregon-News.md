@@ -36,6 +36,14 @@ via Docker (see [[Installation]] for details).
 
 ---
 
+Actual performance monitoring data on a moderate-traffic 24-hour span:
+
+![Performance monitoring statistics for RAIS](https://raw.githubusercontent.com/wiki/uoregon-libraries/rais-image-server/rais-perf-20181012-1004.JPG)
+
+The P99 latency graph pretty much tells it all: during the entire span, 99% of requests were handled in under one second.  95% of requests were under 500ms.  This is despite some heavy spidering around 5am which caused a handful of requests (about 10) to take 4-6 seconds each.
+
+---
+
 RAIS can't take all the credit, though.  Without
 [OpenJPEG](https://github.com/uclouvain/openjpeg), the open-source libraries
 which do all the heavy lifting, RAIS couldn't exist.
