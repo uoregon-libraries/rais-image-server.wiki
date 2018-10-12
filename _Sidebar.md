@@ -4,6 +4,7 @@
   - [[Docker Demo]]
   - [[How To Encode JP2s]]
 - [[IIIF Features]]
+- [[RAIS on Oregon News]]
 - [[Known Limitations]]
 - [[Plugins]]
 - [[Caching]]
