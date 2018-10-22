@@ -3,6 +3,7 @@
   - [[Installation]]
   - [[Docker Demo]]
   - [[How To Encode JP2s]]
+- [[Performance]]
 - [[IIIF Features]]
 - [[RAIS on Oregon News]]
 - [[Known Limitations]]
