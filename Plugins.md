@@ -65,24 +65,9 @@ locally.
 
 ### S3 Images
 
-The s3-images plugin is an example that can be tweaked to pull from a
-particular S3 bucket on demand.  This plugin shows how you can access
-configuration from a plugin as well as simple S3 access that's not available
-from a "vanilla" RAIS build.
-
-See [rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/tree/develop/rais-example.toml)
-for configuration details.
-
-Because this plugin is only able to access a server-configured S3 bucket, it is
-considered to be secure, assuming your S3 bucket isn't able to get uploads from
-unknown people on the Internet.  Because of this, the S3 plugin is enabled in
-the docker image by default.  However, if the S3 configuration isn't set up, it
-won't actually do anything.
-
-There is minimal documentation for this plugin at the moment (it was originally
-just another example of how to *build* a plugin).  The comments at the top of
-[main.go](https://github.com/uoregon-libraries/rais-image-server/tree/develop/src/plugins/s3-images/main.go)
-have more details.
+The s3-images plugin is an example that can be configured to pull from a
+particular S3 bucket on demand.  As it's a production-ready plugin, its
+documentation is separate: [[S3 Images Plugin]].
 
 ### DataDog
 
@@ -90,7 +75,7 @@ The datadog plugin shows the use of WrapHandler (see below) by adding the
 DataDog tracing agent to all clients' requests.  This allows high-level
 performance monitoring with minimal code.
 
-This is again mostly an example (though it is production-ready if the behavior
+This is mostly an example (though it is production-ready if the behavior
 makes sense for you), so the documentation is primarily contained within the
 [main.go](https://github.com/uoregon-libraries/rais-image-server/tree/develop/src/plugins/datadog/main.go) file.
 
