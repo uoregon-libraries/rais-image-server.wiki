@@ -39,35 +39,60 @@ Load testing
 
 *Load testing was done on October 22, 2018*
 
-We ran RAIS in a docker container on a "t3.medium" EC2 instance (4 gigs of RAM,
-2 vCPUs).  We ran `siege` from a separate system in the UO network (i.e., not a
-local process in the same place RAIS was running):
+Setup:
 
-    $ siege -c 8 -i -t 10m -b -f urls.txt
+- We ran RAIS in a docker container behind an nginx docker container
+  (basically, the demo setup we use in the RAIS repository)
+- We had the stack running on a "t3.medium" EC2 instance (4 gigs of RAM, 2 vCPUs)
+- RAIS had all caching disabled
+- We ran `siege` from a system in the UO network (i.e., not a local process in
+  the same place RAIS was running):
+- The EC2 server had six JP2s ranging from 400 to 800 megapixels, and all were
+  RGB images
+- The urls list contained 1500 tile requests: 250 for each image
+- None of the tiles are the same as any others in the list
+- Each tile was either at maximum zoom or one level above maximum
+- The URL list (with the server name scrubbed since it's a dynamic EC2 URL):
+  [urls.txt](https://raw.githubusercontent.com/wiki/uoregon-libraries/rais-image-server/urls.txt)
 
-    ** SIEGE 4.0.4
-    ** Preparing 8 concurrent users for battle.
-    The server is now under siege...
-    Lifting the server siege...
-    Transactions:                   5989 hits
-    Availability:                 100.00 %
-    Elapsed time:                 599.94 secs
-    Data transferred:            1080.11 MB
-    Response time:                  0.80 secs
-    Transaction rate:               9.98 trans/sec
-    Throughput:                     1.80 MB/sec
-    Concurrency:                    7.99
-    Successful transactions:        5989
-    Failed transactions:               0
-    Longest transaction:            1.62
-    Shortest transaction:           0.18
+Results:
 
-The `siege` command above requests 8 concurrent requests at a time pulling
-random URLs from the list for 10 minutes with no breaks between each request.
+```
+$ siege -c 8 -i -t 10m -b -f urls.txt
 
-The EC2 server had six JP2s ranging from 400 to 800 megapixels, and all were
-RGB images.  The urls.txt file contains 1500 unique tile requests: 250 for each
-image.  Each request is at a different location within the image, and there
-were requests for the most zoomed-in tile as well as one zoom level out.
+** SIEGE 4.0.4
+** Preparing 8 concurrent users for battle.
+The server is now under siege...
+Lifting the server siege...
+Transactions:                   5989 hits
+Availability:                 100.00 %
+Elapsed time:                 599.94 secs
+Data transferred:            1080.11 MB
+Response time:                  0.80 secs
+Transaction rate:               9.98 trans/sec
+Throughput:                     1.80 MB/sec
+Concurrency:                    7.99
+Successful transactions:        5989
+Failed transactions:               0
+Longest transaction:            1.62
+Shortest transaction:           0.18
 
-- [urls.txt](https://raw.githubusercontent.com/wiki/uoregon-libraries/rais-image-server/urls.txt)
+
+$ siege -c 8 -i -t 10m -b -f urls.txt
+** SIEGE 4.0.4
+** Preparing 8 concurrent users for battle.
+The server is now under siege...
+Lifting the server siege...
+Transactions:                   6173 hits
+Availability:                 100.00 %
+Elapsed time:                 599.03 secs
+Data transferred:            1108.83 MB
+Response time:                  0.78 secs
+Transaction rate:              10.30 trans/sec
+Throughput:                     1.85 MB/sec
+Concurrency:                    8.00
+Successful transactions:        6173
+Failed transactions:               0
+Longest transaction:            1.59
+Shortest transaction:           0.18
+```
