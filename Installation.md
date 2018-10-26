@@ -14,8 +14,8 @@ Pre-requisites
    git clone git@github.com:uoregon-libraries/rais-image-server.git
    cd rais-image-server
    ```
-3. Consider creating a `.env` file to set up various RAIS environment variables
-   you might want.  For example:
+3. If you use docker-compose, consider creating a `.env` file to set up various
+   RAIS environment variables you might want.  For example:
    ```bash
    URL=http://mydemo.university.edu
    RAIS_LOGLEVEL=DEBUG
@@ -23,6 +23,7 @@ Pre-requisites
    RAIS_S3ZONE=us-west-2
    RAIS_S3BUCKET=mydemo-testfiles
    RAIS_TILECACHELEN=1000
+   RAIS_PLUGINS=s3-images.so,json-tracer.so,datadog.so
    ```
 
 Dockerhub
