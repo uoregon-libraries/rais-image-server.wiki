@@ -6,26 +6,43 @@ Developers looking to create a plugin should read [the Go plugin
 documentation](https://golang.org/pkg/plugin/).
 
 Example plugins can be built via `make plugins` or, if using docker,
-`./scripts/buildrun.sh make plugins`.
+`./scripts/buildrun.sh make plugins`.  Plugins are configured via a "Plugins"
+entry in `/etc/rais.toml`, an environment variable named RAIS_PLUGINS, or a
+command-line flag, `--plugins`.  However they're configured, plugins must be
+explicitly loaded (unlike in v3.0.x where they auto-loaded).
 
 **Note**: the external images plugin is *not secure*.  It is meant for
-demonstration only, and should not be used in a live server.  Remove
-`plugins/external-images.so` and restart RAIS if you accidentally ran it
-with this plugin enabled.
+demonstration only, and should not be used in a live server.  It's safe to
+build so long as you just don't configure plugins to all load blindly (or else
+remove it prior to running RAIS: `rm plugins/external-images.so`)
+
+**Note II**: To revert to the v3.0.x plugin-loading behavior, simply set
+Plugins to "*.so" (or `export RAIS_PLUGINS="*.so"`).  This will load all
+plugins in the plugins directory in order of their filenames.
 
 Behavior
 ---
 
 General behavior of plugins:
 
-- Plugins are loaded from within a "plugins" directory, and must be `*.so`
-  files.  The "plugins" directory must be in the same location as the server
-  binary.  The example plugin works in this way: when `make plugins` is run,
-  the plugins are generated in `./bin/plugins/*.so`, whereas the server binary
-  is `./bin/rais-server`.
-- Plugin order matters.  Plugins will be processed in alphabetic order.  If you
-  need plugins to have clear priorities, a naming scheme such as `00-name.so`
-  may make sense (replacing `00` with a two-digit load order value).
+- Plugin patterns that don't start with a slash are loaded from within a
+  "plugins" directory which lives alongside the `rais-server` binary
+  - The example plugins work in this way: when `make plugins` is run, the
+    plugins are generated in `./bin/plugins/*.so`, whereas the server binary is
+    `./bin/rais-server`.  If your plugins pattern is `*.so`, you'll load all
+    plugins when RAIS starts.
+- Plugin files must have the `.so` extension
+- Plugin order matters!
+  - When a plugin pattern matches multiple files (e.g., `Plugins="*.so"`),
+    plugins will be processed in alphabetic order.
+  - If you need plugins to have clear priorities, but you still want to load
+    them all via a wildcard pattern, a naming scheme such as `00-name.so` may
+    make sense (replacing `00` with a two-digit load order value).
+  - If you specify plugins individually (e.g.,
+    `Plugins=s3-images.so,external-images.so`), they're loaded in the order you
+    specify.
+- If you specify the same plugin multiple times, even on accident (e.g.,
+  `Plugins=s3-images.so,*.so`, RAIS won't start
 - Plugins **must** be compiled on the same architecture that is used to compile
   the RAIS server.  This means the same server, the same openjpeg libraries,
   and the same version of Go.
