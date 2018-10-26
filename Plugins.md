@@ -64,21 +64,8 @@ use-case, this sort of plugin (with some tweaks) could provide IIIF image
 features for external images you don't control, as happens with third-party
 digital asset management systems.
 
-To see this one in action:
-
-```bash
-./scripts/buildrun.sh make
-./scripts/buildrun.sh make plugins
-cp ./docker-compose.override-example.yml ./docker-compose.override.yml
-# Edit the override if desired; by default it will mount all plugins into the running container
-vim ./docker-compose.override.yml
-docker-compose up -d
-```
-
-Then start up the demo server (`docker-compose up`) and browse to the final
-image in the list.  After 15-30 seconds, you should see an image which was
-requested from hubblesite.org, converted to JP2, and which is now cached
-locally.
+To see how to use this plugin, see our [[External Images Plugin]]
+documentation.  Note that this plugin is not production-ready.
 
 ### S3 Images
 
