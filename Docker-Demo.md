@@ -26,8 +26,7 @@ to quickly test a variety of files.
 
 Note that at the end of the file list, you'll likely get an error with the
 image.  The final image in the demo is actually an external resource for
-testing out the example plugin, external-images.  See the [[Plugins]] wiki page
-for more details.
+testing out the [[External Images Plugin]].
 
 You can also test out the experimental DeepZoom support by choosing the second
 link from the main page.

@@ -8,6 +8,8 @@
 - [[RAIS on Oregon News]]
 - [[Known Limitations]]
 - [[Plugins]]
+  - [[External Images Plugin]]
+  - [[S3 Images Plugin]]
 - [[Caching]]
 - [[Release Notes]]
 - [[Development Guide]]
