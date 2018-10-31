@@ -4,6 +4,65 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Release 3.1.1
+-----
+
+**Note**: Due to a mistaken version bump, 3.1.0 doesn't exist.
+
+RAIS 3.1.1 improves plugins, the build process, and docker setups in significant ways.
+
+Plugin improvements:
+
+- The S3 plugin now has a complete demo to showcase exactly how a gallery could
+  be stood up in a production environment.  It's not pretty, but it works well
+  for an on-demand S3 pull-and-serve demonstration.
+  - See https://github.com/uoregon-libraries/rais-image-server/blob/v3.1.1/docker/s3demo/README.md for details
+- Plugins are now specified in config rather that all auto-loaded
+  - You can specify absolute paths, meaning plugins don't have to live in a "magic" subdirectory anymore
+  - You can modify config to change what plugins are loaded and then simply
+    restart RAIS rather than having to copy or move files around - this should
+    ease docker use significantly.
+  - You can compile any plugin you like, and not worry about accidentally
+    having an insecure plugin in production.  If a plugin isn't loaded, none of
+    its code will run, period.
+  - It's still obviously safer just to not deploy insecure plugins, but this adds a significant layer of safety
+- To aid in S3 plugin debugging, we've added a script, `scripts/s3list.go`,
+  which can be run to see what assets exist in a given bucket.
+- A new plugin was added for doing generalized tracing of performance,
+  `json-tracer`.  This allows you to send information to other APM solutions
+  than just DataDog (e.g., Honeycomb.io), or even simply crunch the data
+  locally.
+- The S3 plugin now "buckets" downloaded assets to avoid a million files living in a single directory
+- Plugins now explicitly state to RAIS whether they're enabled (e.g., if configuration was incorrect)
+- Plugin shutdown is now much more reliable
+
+Build improvements:
+
+- The binaries are built with debugging info stripped, resulting in slightly smaller files for production use
+- The `lint` make target now runs `go vet` in addition to `golint` to improve error detection
+- The `Makefile` no longer has target for each individual plugin
+- The example deploy script (`scripts/deploy.sh`) now builds plugins and
+  deploys the "safe" ones (i.e., it doesn't deploy the external-images plugin).
+  We use this script, slightly modified, in production.
+
+Docker improvements:
+
+- The docker image build (`make docker`) works better and more consistently now
+- The demo `docker-compose.yml` file no longer includes a "build box", resulting in simpler demo runs
+  - `scripts/buildrun.sh` now uses its own docker-compose file so you can still run builds in docker if desired
+- The docker-based local demo is now slightly easier to work with
+- The example docker override (`docker-compose.overrride-example.yml`) is more useful
+- The docker image now builds with Go 1.11.1
+- The docker image now builds all plugins
+- The docker build runs `go mod download` prior to putting all the source files
+  in the container in order to speed up rebuilds of the image
+
+Other miscellaneous changes:
+
+- Removed a script that was no longer relevant from `scripts/`
+- RAIS now reports image decoding errors without trying to send the HTTP headers twice
+- OpenJPEG debugging has been removed - it was far too chatty even for debug info
+
 Release 3.0.0
 -----
 
