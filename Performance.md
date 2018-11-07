@@ -170,8 +170,7 @@ Shortest transaction:           0.40
 Same setup as the resize testing, except a single URL is used, so the results
 aren't as real-world.  The image chosen is 15036x30000 (430 megapixels).
 
-Note: using `ab` in this manner (with no concurrency) yields a slightly slower
-result than siege because RAIS handles concurrent requests well.
+#### No concurrency
 
 ```
 $ ab -n 300 'http://XYZZY.us-west-2.compute.amazonaws.com/iiif/s3%3Atestjp2s%2F0-Almeida_J%25C3%25BAnior_
@@ -222,4 +221,70 @@ Percentage of the requests served within a certain time (ms)
   98%    204
   99%    216
  100%    265 (longest request)
+```
+
+#### 8 concurrent requests
+
+To ensure more realistic data, we fired off 5000 requests against RAIS; 300
+would be too fast to get accurate results with concurrency enabled.
+
+(This ends up being very similar to the siege approach except, again, a single
+image and a single URL)
+
+```
+$ ab -n 5000 -c 8 'http://XYZZY.us-west-2.compute.amazonaws.com/iiif/s3%3Atestjp2s%2F0-Almeida_J%25C3%25B
+Anior_.png.jp2/full/!400,400/0/default.jpg'
+This is ApacheBench, Version 2.3 <$Revision: 1807734 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking XYZZY.us-west-2.compute.amazonaws.com (be patient)
+Completed 500 requests
+Completed 1000 requests
+Completed 1500 requests
+Completed 2000 requests
+Completed 2500 requests
+Completed 3000 requests
+Completed 3500 requests
+Completed 4000 requests
+Completed 4500 requests
+Completed 5000 requests
+Finished 5000 requests
+
+
+Server Software:        nginx/1.15.5
+Server Hostname:        XYZZY.us-west-2.compute.amazonaws.com
+Server Port:            80
+
+Document Path:          /iiif/s3%3Atestjp2s%2F0-Almeida_J%25C3%25BAnior_.png.jp2/full/!400,400/0/default.jpg
+Document Length:        12152 bytes
+
+Concurrency Level:      8
+Time taken for tests:   460.738 seconds
+Complete requests:      5000
+Failed requests:        0
+Total transferred:      61765000 bytes
+HTML transferred:       60760000 bytes
+Requests per second:    10.85 [#/sec] (mean)
+Time per request:       737.181 [ms] (mean)
+Time per request:       92.148 [ms] (mean, across all concurrent requests)
+Transfer rate:          130.91 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:       21   23   1.3     23      45
+Processing:   324  713  80.0    717    1187
+Waiting:      323  709  80.0    711    1187
+Total:        347  737  80.0    740    1211
+
+Percentage of the requests served within a certain time (ms)
+  50%    740
+  66%    762
+  75%    777
+  80%    785
+  90%    812
+  95%    840
+  98%    941
+  99%   1023
+ 100%   1211 (longest request)
 ```
