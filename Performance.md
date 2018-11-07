@@ -164,3 +164,62 @@ Failed transactions:               0
 Longest transaction:            2.08
 Shortest transaction:           0.40
 ```
+
+### Using `ab`
+
+Same setup as the resize testing, except a single URL is used, so the results
+aren't as real-world.  The image chosen is 15036x30000 (430 megapixels).
+
+Note: using `ab` in this manner (with no concurrency) yields a slightly slower
+result than siege because RAIS handles concurrent requests well.
+
+```
+$ ab -n 300 'http://XYZZY.us-west-2.compute.amazonaws.com/iiif/s3%3Atestjp2s%2F0-Almeida_J%25C3%25BAnior_
+.png.jp2/full/!400,400/0/default.jpg'
+This is ApacheBench, Version 2.3 <$Revision: 1807734 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking XYZZY.us-west-2.compute.amazonaws.com (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Finished 300 requests
+
+
+Server Software:        nginx/1.15.5
+Server Hostname:        XYZZY.us-west-2.compute.amazonaws.com
+Server Port:            80
+
+Document Path:          /iiif/s3%3Atestjp2s%2F0-Almeida_J%25C3%25BAnior_.png.jp2/full/!400,400/0/default.jpg
+Document Length:        12152 bytes
+
+Concurrency Level:      1
+Time taken for tests:   56.665 seconds
+Complete requests:      300
+Failed requests:        0
+Total transferred:      3705900 bytes
+HTML transferred:       3645600 bytes
+Requests per second:    5.29 [#/sec] (mean)
+Time per request:       188.883 [ms] (mean)
+Time per request:       188.883 [ms] (mean, across all concurrent requests)
+Transfer rate:          63.87 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:       22   23   1.2     23      33
+Processing:   153  165   8.0    163     240
+Waiting:      153  165   8.0    163     240
+Total:        176  189   8.1    187     265
+
+Percentage of the requests served within a certain time (ms)
+  50%    187
+  66%    191
+  75%    193
+  80%    194
+  90%    198
+  95%    200
+  98%    204
+  99%    216
+ 100%    265 (longest request)
+```
