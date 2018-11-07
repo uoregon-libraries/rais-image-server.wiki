@@ -120,7 +120,7 @@ Setup was largely the same as the tile load test, other than the URLs used:
   - Each URL was for the full image, resized in the range of 390x390 to
     409x409 in order to mimic semi-random resize requests
 - The URL list (with the server name scrubbed since it's a dynamic EC2 URL):
-  [urls-resize.txt](https://raw.githubusercontent.com/wiki/uoregon-libraries/rais-image-server/urls.txt)
+  [urls-resize.txt](https://raw.githubusercontent.com/wiki/uoregon-libraries/rais-image-server/urls-resize.txt)
 - RAIS never exceeded 400 megs of RAM during the ten-minute load test
   - RAIS doesn't spawn external processes, so this RAM usage includes all image processing
 
