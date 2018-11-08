@@ -1,5 +1,7 @@
-RAIS
+Rodent-Assimilated Image Server
 ===
+
+> RAISistance is futile!
 
 RAIS is a IIIF image server capable of delivering images and tiles to
 client-side viewers such as Open Seadragon, Mirador, Universal Viewer, and
