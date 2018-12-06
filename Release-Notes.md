@@ -4,6 +4,23 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Release 3.2.1
+-----
+
+**Note**: Due to a misconfiguration, 3.2.0 and 3.2.1 are the same codebase, but
+3.2.1 bumped the Docker image to use Fedora 29 as its base.
+
+Rais 3.2.1 overhauls RAIS to improve cloud usage significantly by adding an
+administrative endpoint.  By default it's exposed to port 12416 to avoid
+accidentally publishing it to the Internet directly.
+
+The key benefit of all this work is to make it possible to purge caches from a
+separate application, such as the application which manages the images in the
+first place.
+
+An example form that posts a purge to RAIS can be seen in the S3 demo:
+https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/s3demo/admin.go.html#L13-L34
+
 Release 3.1.1
 -----
 
