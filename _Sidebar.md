@@ -11,5 +11,6 @@
   - [[External Images Plugin]]
   - [[S3 Images Plugin]]
 - [[Caching]]
+- [[Administration]]
 - [[Release Notes]]
 - [[Development Guide]]
