@@ -17,6 +17,7 @@ Pre-requisites
 3. If you use docker-compose, consider creating a `.env` file to set up various
    RAIS environment variables you might want.  For example:
    ```bash
+   # Note that this URL is only used in the docker-compose demo, and *not* in a production setup!
    URL=http://mydemo.university.edu
    RAIS_LOGLEVEL=DEBUG
    RAIS_S3CACHE=/var/tmp/rais
