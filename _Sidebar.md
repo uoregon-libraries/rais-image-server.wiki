@@ -1,6 +1,7 @@
 - [[Home]]
 - General Setup
   - [[Installation]]
+    - [[Manual Setup]]
   - [[Docker Demo]]
   - [[How To Encode JP2s]]
 - [[Performance]]
