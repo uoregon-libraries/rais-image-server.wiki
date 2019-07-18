@@ -2,8 +2,8 @@ RAIS: S3 Images Plugin
 ===
 
 The S3 plugin is considered production-ready and is enabled by default in the
-docker image.  It is very easy to build for non-docker setups as well simply by
-running `make s3-images`.
+docker image.  It is automatically built by any `make` invocation, but can also
+be manually targeted via `make bin/plugins/s3-images.so`.
 
 Configuration
 ---
@@ -31,6 +31,17 @@ variables.  You can also use `AWS_SHARED_CREDENTIALS_FILE` and put your
 credentials into a specified file.  If you haven't used AWS services before,
 you may want to look over the AWS documentation to figure out how to get at
 this information, the credentials file format, and other pertinent details.
+
+Usage
+---
+
+Once enabled, you start up RAIS as usual.  Any asset you wish to view must be
+given its full S3 path, prefixed with "s3:", e.g.:
+
+    http://localhost:12415/iiif/s3:path%2Fto%2Fthing.jp2/info.json
+
+This would look for a JP2 living in S3 at location `path/to/thing.jp2` under
+the configured bucket.
 
 Demo
 ---
