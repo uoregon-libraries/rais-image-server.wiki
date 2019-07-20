@@ -4,6 +4,36 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Release 3.3.0
+-----
+
+Release 3.3.0 includes a bunch of minor improvements:
+
+- Removed ImageMagick as a dependency for default builds by moving all the
+  imagick-specific code into a plugin.
+  - RAIS (and basically every image server, really) can't process huge non-JP2
+    images efficiently, so this was never a widely-used option, but its
+    inclusion added a massive dependency.
+  - ...but the standard docker image will continue to include the ImageMagick
+    plugin since that image is so absurdly huge anyway
+  - If you want to handle non-JP2 sources and you're building RAIS manually,
+    you need to build the plugin yourself now (`make bin/plugins/imagick-decoder.so`).
+- Various "under the hood" improvements for building code (the `Makefile` rules)
+- The main docker image has had a lot of small changes:
+  - Base image is Fedora 30 instead of 29
+  - The Go compiler is now 1.12 instead of 1.11
+  - The nginx configuration has been improved
+- The example config (`rais-example.toml`) has clearer instructions and better default values
+- Manual RedHat configuration documentation is now in the wiki instead of a
+  local file, and is *slightly* more accurate
+- Added request logging, rather than only logging the "processing" side of things
+- Improved error handling and reporting for image decoders
+
+In addition, we now have a new alpine-based docker image, making the fastest
+open-source JP2 tile server also the smallest!  If you wanted to take the
+Docker version of RAIS for a spin, this image will get you up and running in no
+time:
+
 Release 3.2.1
 -----
 
