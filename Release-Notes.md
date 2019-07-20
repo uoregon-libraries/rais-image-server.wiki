@@ -32,7 +32,7 @@ Release 3.3.0 includes a bunch of minor improvements:
 In addition, we now have a new alpine-based docker image, making the fastest
 open-source JP2 tile server also the smallest!  If you wanted to take the
 Docker version of RAIS for a spin, this image will get you up and running in no
-time:
+time.
 
 Release 3.2.1
 -----
