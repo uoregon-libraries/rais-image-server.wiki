@@ -13,7 +13,8 @@ Usage
 You can run a quick demo simply by running `docker-compose up` from this
 project's root.  This will download the latest RAIS from dockerhub, but once
 it's complete, you can visit `http://localhost` (or configure a custom URL via
-`export URL=http://...` if you can't use "localhost" for some reason).
+`export URL=http://...` [**before** starting up the stack] if you can't use
+"localhost" for some reason).
 
 Click the IIIF link, and you'll be able to see the test JP2 in two different
 forms using OpenSeadragon: it will look the same, but its INFO response will
