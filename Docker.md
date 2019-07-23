@@ -26,9 +26,9 @@ perfect and will not require tweaking, but if you want to have a more focused
 ### Alpine
 
 The Alpine image is extremely small: under twenty megabytes.  It doesn't have
-*any* plugins by default, however.  It can be extremely useful if you modify
-the build to produce your own alpine image that includes a precise set of
-plugins and default configuration for your setup.
+*any* plugins by default, however.  Its size makes it perfect for quickly
+grabbing it and running, and the recipe is a great starting point for building
+a custom image that's targeted to your precise needs.
 
 ### Custom images
 
