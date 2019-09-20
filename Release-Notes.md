@@ -4,6 +4,46 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Unreleased (4.0.0)
+-----
+
+The upcoming release, code-named "Next Release", makes several major changes
+that will affect backward-compatibility.  Stick with 3.3.x if you need these
+features:
+
+- Removes the DZI support.  With major image viewers like Open Seadragon
+  supporting IIIF, this experiment is no longer worth the maintenance costs.
+- There is no IIIFURL setting anymore.  This caused too much heartache across
+  multiple projects using RAIS.  RAIS can have its hostname set manually, but
+  it's easier to just let it infer based on the requests and proxy headers.
+  - If you're setting IIIFURL in your `rais.toml`, remove it
+  - If you're setting `RAIS_IIIFURL` in the environment, stop
+  - If you're using the `--iiif-url` command-line flag, don't
+  - If you need to force a hostname, use `IIIFBaseURL` / `RAIS_IIIFBASEURL`
+- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g.,
+  a full URL would look something like
+  `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
+  with the default value.  This can be customized via a new setting,
+  `IIIFWebPath`.
+- The S3 plugin is no longer restricted to a single bucket; instead, the bucket
+  is part of the URL to match AWS's command-line tools:
+  `s3://bucket/prefix/key`
+  - IDs must still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
+
+There are also a few useful improvements and fixes:
+
+- IIIF URL parsing is now more permissive in cases where a slash is in an
+  image's identifier, and it didn't get escaped properly for any reason
+- S3 assets can be pulled from a custom S3-compatible endpoint instead of AWS
+  by setting `S3Endpoint` in your configuration file, or the environment
+  variable `RAIS_S3ENDPOINT`
+- The S3 demo now includes "minio" so you can see how S3 could work without
+  actually setting up an AWS account
+- The docker image based on Alpine now works with the demo docker-compose.yml setup
+  - The S3 demo still requires the bigger image because the Alpine image doesn't include plugins
+- `--log-level` configuration is now always respected
+- Various bad IIIF requests now report a useful error rather than just crashing the request
+
 Release 3.3.0
 -----
 
