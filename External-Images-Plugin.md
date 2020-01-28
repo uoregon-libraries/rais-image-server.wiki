@@ -15,7 +15,7 @@ cd rais-image-server/
 2. Build a suitable set of docker images
 
 ```bash
-docker build --rm -t rais_build --target build --build-arg gittag=develop ./docker/
+docker build --rm -t rais_build --target build -f ./docker/Dockerfile .
 ```
 
 This command will create a build image tagged from the "develop" branch, which
