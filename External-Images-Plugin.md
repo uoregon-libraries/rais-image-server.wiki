@@ -18,10 +18,9 @@ cd rais-image-server/
 docker build --rm -t rais_build --target build -f ./docker/Dockerfile .
 ```
 
-This command will create a build image tagged from the "develop" branch, which
-ensures you have the latest code.  The build image is necessary for this demo
-as it has the commands necessary for grabbing and converting external images to
-JP2 format.
+This command will create a "build" image.  The build image is necessary for
+this demo as it has the libraries for grabbing and converting external images
+to JP2 format.
 
 3. Create a docker-compose.override.yml file like this:
 ```yaml
@@ -37,7 +36,7 @@ services:
 ```
 
 Note that if you have a different public URL than "localhost", such as may be
-the case if you're running this in an EC2 instance or on a Linode, you can ust
+the case if you're running this in an EC2 instance or on a Linode, you can just
 that instead of "localhost" in the override file.  But the path **must** be
 precisely `/images/iiif`.
 
