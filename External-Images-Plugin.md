@@ -33,6 +33,7 @@ services:
     environment:
       - RAIS_IIIFURL=http://localhost/images/iiif
       - RAIS_PLUGINS=external-images.so
+      - RAIS_ALLOW_INSECURE_PLUGINS=1
 ```
 
 Note that if you have a different public URL than "localhost", such as may be
