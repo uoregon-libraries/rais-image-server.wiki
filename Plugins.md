@@ -84,8 +84,8 @@ makes sense for you), so the documentation is primarily contained within the
 Plugin Variables / Functions
 ---
 
-This section contains the complete list of exposed functions a plugin may
-expose, and a detailed description of their function signature and behavior.
+This section contains the complete list of functions a plugin may expose, and a
+detailed description of their function signature and behavior.
 
 ### `SetLogger`
 
