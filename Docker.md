@@ -9,8 +9,8 @@ If you are just looking to run a quick demo, see our [[Docker Demo]] guide.
 Choosing your image
 ---
 
-Make sure you use the best image for your needs, or build your own if you need
-to modify code, change plugins, etc.
+Make sure you use the best image (docker image, not JP2 image) for your needs,
+or build your own if you need to modify code, change plugins, etc.
 
 ### Fedora
 

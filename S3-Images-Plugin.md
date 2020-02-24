@@ -15,7 +15,7 @@ for details on all configuration, but the S3 configuration details follow.
 Note that every configuration element can be specified in the TOML file or an
 environment variable, so they are listed both ways:
 
-- S3Cache / RAIS_S3CACHE: Location to store cached S3 images.  Pulling from S3 is too
+- `S3Cache` / `RAIS_S3CACHE`: Location to store cached S3 images.  Pulling from S3 is too
   slow to not cache the source files - it is unlikely many users would request
   only a single tile for a given image, so even a very short-lived cache is
   necessary.

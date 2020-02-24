@@ -69,9 +69,9 @@ documentation.  Note that this plugin is not production-ready.
 
 ### S3 Images
 
-The s3-images plugin is an example that can be configured to pull from a
-particular S3 bucket on demand.  As it's a production-ready plugin, its
-documentation is separate: [[S3 Images Plugin]].
+The s3-images plugin is a production-ready plugin that pulls images from S3 on
+demand.  As it's a production-ready plugin, comprehensive documentation is
+found on the [[S3 Images Plugin]] page.
 
 ### DataDog
 

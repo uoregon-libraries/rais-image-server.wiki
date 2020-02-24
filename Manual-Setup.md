@@ -2,9 +2,9 @@ Red Hat RAIS installation and setup
 ===
 
 This guide may become out of sync with real-world setup, so *please* refer to
-the Dockerfile instead of this!  This is literally being written solely to help
-**me**.  Nobody else.  And I have low standards, so if this is
-semi-mostly-close-enough, that's okay.
+the Dockerfile instead of this if you really need low-leve information!  This
+is literally being written solely to help **me**.  Nobody else.  And I have low
+standards, so if this is semi-mostly-close-enough, that's okay.
 
 Dependencies
 ---
