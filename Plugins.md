@@ -51,9 +51,7 @@ Example plugins
 ---
 
 The example Plugins may be built all at once (`make plugins`) or individually
-(e.g., `make s3-images`).  Due to the security issues with the external images
-plugin, it is strongly recommended you use `make plugins` only on development
-servers that aren't exposed to the entire Internet.
+(e.g., `make bin/plugins/s3-images.so`).
 
 ### External Images
 
