@@ -39,7 +39,7 @@ export PATH=$PATH:~/go/bin
 
 git clone git@github.com:uoregon-libraries/rais-image-server.git
 cd rais-image-server
-make
+make rais-server
 ```
 
 Configure

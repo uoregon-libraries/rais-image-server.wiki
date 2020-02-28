@@ -1,12 +1,59 @@
 RAIS - Installation
 ===
 
-RAIS is most easily installed by using Docker.  If you choose to install
-manually, please use the Dockerfile for reference, as maintaining a separate
-"manual install" process has proven problematic in the past.
-
-Pre-requisites
+Manual Installation
 ---
+
+RAIS is most easily installed by using Docker, but has a simple enough setup
+that manual installation can be preferable.
+
+Some understanding of Linux is necessary for a manual / bare-metal
+installation, but it isn't particularly difficult in most cases.
+
+### Prerequisites
+
+- OpenJPEG 2.3 or later, and its dev headers.  e.g., `apt install libopenjp2-7-dev`
+- The [Go compiler](https://golang.org/dl/) must be downloaded.  It may need to
+  be on your production system, but it doesn't have to be a system-wide
+  installation, and it can be removed after compilation.
+- The RAIS source code must be cloned, e.g., `git clone
+  https://github.com/uoregon-libraries/rais-image-server.git`
+
+### Compile
+
+Go to the location where RAIS source code lives, and run `make` to build RAIS
+and all plugins.  If you don't want any plugins, running `make rais-server`
+will suffice, and is a bit faster.
+
+From the RAIS root directory, `bin/rais-server` and any desired plugins from
+`bin/plugins` need to be copied to the production server.
+
+If you have a "build server" with the same OS and architecture as your
+production server, you can compile RAIS there, and then copy it up to the
+production server.  Production will only need the core OpenJPEG libraries, not
+the dev headers, and it will not need any of the Go compiler tools.
+
+RAIS includes a systemd service file in `rh_config/rais.service` which we use
+to ensure RAIS is always started on reboot.
+
+Very low-level, step-by-step details can be found in our [[Manual Setup]]
+instructions, though those may not always stay in sync.
+
+### Non-JP2 support
+
+If you want to handle more than just JP2s, you'll need ImageMagick
+libraries and headers, e.g., `dnf install -y ImageMagick-devel` and you'll have
+to manually compile the Image Magic decoder plugin: `make
+bin/plugins/imagick-decoder.so`
+
+**Note**: Very large images which are not in the recommended JP2 format *will
+be very slow* to decode.  If you can't generate JP2s, RAIS will not go fast
+without a monstrous cache.
+
+Docker
+---
+
+### Pre-requisites
 
 1. Install [Docker CE](https://docs.docker.com/install/) and [Compose](https://docs.docker.com/compose/install/).
 2. Grab the RAIS repository:
@@ -22,13 +69,11 @@ Pre-requisites
    RAIS_LOGLEVEL=DEBUG
    RAIS_S3CACHE=/var/tmp/rais
    RAIS_S3ZONE=us-west-2
-   RAIS_S3BUCKET=mydemo-testfiles
    RAIS_TILECACHELEN=1000
-   RAIS_PLUGINS=s3-images.so,json-tracer.so,datadog.so
+   RAIS_PLUGINS=s3-images.so
    ```
 
-Dockerhub
----
+### Dockerhub
 
 If you pull RAIS from [Dockerhub](https://hub.docker.com/r/uolibraries/rais/),
 please note that you'll be getting the latest *stable* version.  It may not
@@ -72,8 +117,7 @@ after that it will be cached locally.
 Once the container has been created, it can then be started and stopped via the
 usual docker commands.
 
-Local Image
----
+### Local Image
 
 You can also build an image locally via `make docker`.  This can take some time, but
 can be helpful if you need to manually build the codebase for development or if
