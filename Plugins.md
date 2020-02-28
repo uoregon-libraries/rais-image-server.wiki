@@ -126,10 +126,9 @@ configuration is detected, for instance.
 
 `func WrapHandler(pattern string, handler http.Handler) (http.Handler, error)`
 
-WrapHandler is called three times in RAIS: once for the main IIIF handler, once
-for the experimental DZI handler, and finally for the `/version` handler.  It
-is meant only as a very high-level wrapper for the moment, and doesn't (easily)
-allow adding custom handlers to RAIS.
+WrapHandler is called twice in RAIS: once for the main IIIF handler, and once
+for the `/version` handler.  It is meant only as a very high-level wrapper for
+the moment, and doesn't (easily) allow adding custom handlers to RAIS.
 
 A plugin implementing WrapHandler can use the pattern to identify the path
 being wrapped -- though the IIIF path is variable, so this can be used for
