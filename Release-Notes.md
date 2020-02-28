@@ -4,27 +4,34 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Starting with release 4.0.0, this changelog is being updated to a loose version
+of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+
 Unreleased (4.0.0)
 -----
 
 The upcoming release, code-named "Next Release", makes several major changes
 that will affect backward-compatibility.  Stick with 3.3.x if you need these
-features:
+features.
 
-- Removes the DZI support.  With major image viewers like Open Seadragon
-  supporting IIIF, this experiment is no longer worth the maintenance costs.
-- There is no IIIFURL setting anymore.  This caused too much heartache across
-  multiple projects using RAIS.  RAIS can have its hostname set manually, but
-  it's easier to just let it infer based on the requests and proxy headers.
-  - If you're setting IIIFURL in your `rais.toml`, remove it
-  - If you're setting `RAIS_IIIFURL` in the environment, stop
-  - If you're using the `--iiif-url` command-line flag, don't
-  - If you need to force a hostname, use `IIIFBaseURL` / `RAIS_IIIFBASEURL`
-- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g.,
-  a full URL would look something like
+### Added
+
+### Removed
+
+- DZI support is no longer worth the extra maintenance.  With major image
+  viewers like Open Seadragon supporting IIIF, there's not a lot of need for
+  DZI anymore.
+- The IIIF URL setting (`--iiif-url`, `IIIFURL` setting in `rais.toml`, or
+  `RAIS_IIIFURL` environment variable) caused too much heartache across
+  multiple projects using RAIS.  RAIS can have its hostname set manually (which
+  may be necessary for situations where there's no way to pass this information
+  from the original request), but it's usually easiest to just let it infer
+  based on the requests and proxy headers.  See the migration notes below.
+- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g., a
+  full URL would look something like
   `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
-  with the default value.  This can be customized via a new setting,
-  `IIIFWebPath`.
+  with the default value
+  - This can be customized via a new setting, `IIIFWebPath`.
 - The S3 plugin is no longer restricted to a single bucket; instead, the bucket
   is part of the URL to match AWS's command-line tools:
   `s3://bucket/prefix/key`
@@ -43,6 +50,20 @@ There are also a few useful improvements and fixes:
   - The S3 demo still requires the bigger image because the Alpine image doesn't include plugins
 - `--log-level` configuration is now always respected
 - Various bad IIIF requests now report a useful error rather than just crashing the request
+
+### Migration
+
+#### Base URL
+
+Assuming RAIS will infer the URL
+
+If you're setting IIIFURL in your `rais.toml`, remove it.  If you're setting `RAIS_IIIFURL` in the environment, stop
+  If you're using the `--iiif-url` command-line flag, don't
+  See the nginx example configuration in `docker/nginx.conf` for examples of
+  which headers will tell RAIS the request information
+  If you need to force a hostname, use `IIIFBaseURL` / `RAIS_IIIFBASEURL`
+
+#### IIIF Path
 
 Release 3.3.1
 -----
