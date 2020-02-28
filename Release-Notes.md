@@ -44,6 +44,19 @@ There are also a few useful improvements and fixes:
 - `--log-level` configuration is now always respected
 - Various bad IIIF requests now report a useful error rather than just crashing the request
 
+Release 3.3.1
+-----
+
+Small but important hotfixes:
+
+- The default docker image no longer exposes the insecure "external images"
+  plugin without an explicit environment variable.  You cannot enable insecure
+  plugins now with any flags or settings *unless* the new
+  `RAIS_ALLOW_INSECURE_PLUGINS` environment variable is set to "1".
+- The external images plugin now works again - the previous test URL became
+  invalid, so it now uses one I expect to be more stable
+- Docker builds now work again
+
 Release 3.3.0
 -----
 
