@@ -19,10 +19,10 @@ environment variable, so they are listed both ways:
   slow to not cache the source files - it is unlikely many users would request
   only a single tile for a given image, so even a very short-lived cache is
   necessary.
-- S3Zone / RAIS_S3ZONE: Your AWS zone in which the S3 assets are stored, such as "us-west-2"
-- S3Bucket / RAIS_S3BUCKET: The bucket's id
-
-*Note: Currently only one S3 bucket is supported per RAIS instance.*
+- `S3Zone` / `RAIS_S3ZONE`: Your AWS zone in which the S3 assets are stored, such as "us-west-2"
+- `S3Endpoint` / `RAIS_S3ENDPOINT`: The endpoint for S3 requests.  This is
+  left blank for AWS, but may be overridden for custom S3-compatible services
+  like MinIO.
 
 Once you have set up `rais.toml` or your server's environment variables, you
 also have to set up your AWS credentials.  The easiest way to do this is by
@@ -36,12 +36,12 @@ Usage
 ---
 
 Once enabled, you start up RAIS as usual.  Any asset you wish to view must be
-given its full S3 path, prefixed with "s3:", e.g.:
+given its full S3 URL, in the form `s3://bucket/prefix/key`, and URL encoded:
 
-    http://localhost:12415/iiif/s3:path%2Fto%2Fthing.jp2/info.json
+    http://localhost:12415/iiif/s3:%2F%2Fderivatives%2Fpath%2Fto%2Fthing.jp2/info.json
 
-This would look for a JP2 living in S3 at location `path/to/thing.jp2` under
-the configured bucket.
+This would look for a JP2 with the prefix+key `path/to/thing.jp2` and living in
+the S3 bucket "derivatives".
 
 Demo
 ---
