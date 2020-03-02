@@ -14,33 +14,15 @@ The upcoming release, code-named "Next Release", makes several major changes
 that will affect backward-compatibility.  Stick with 3.3.x if you need these
 features.
 
-### Added
-
-### Removed
-
-- DZI support is no longer worth the extra maintenance.  With major image
-  viewers like Open Seadragon supporting IIIF, there's not a lot of need for
-  DZI anymore.
-- The IIIF URL setting (`--iiif-url`, `IIIFURL` setting in `rais.toml`, or
-  `RAIS_IIIFURL` environment variable) caused too much heartache across
-  multiple projects using RAIS.  RAIS can have its hostname set manually (which
-  may be necessary for situations where there's no way to pass this information
-  from the original request), but it's usually easiest to just let it infer
-  based on the requests and proxy headers.  See the migration notes below.
-- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g., a
-  full URL would look something like
-  `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
-  with the default value
-  - This can be customized via a new setting, `IIIFWebPath`.
-- The S3 plugin is no longer restricted to a single bucket; instead, the bucket
-  is part of the URL to match AWS's command-line tools:
-  `s3://bucket/prefix/key`
-  - IDs must still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
-
-There are also a few useful improvements and fixes:
+### Fixed
 
 - IIIF URL parsing is now more permissive in cases where a slash is in an
   image's identifier, and it didn't get escaped properly for any reason
+- Various bad IIIF requests now report a useful error rather than just crashing the request
+- `--log-level` configuration is now always respected
+
+### Added
+
 - S3 assets can be pulled from a custom S3-compatible endpoint instead of AWS
   by setting `S3Endpoint` in your configuration file, or the environment
   variable `RAIS_S3ENDPOINT`
@@ -48,22 +30,40 @@ There are also a few useful improvements and fixes:
   actually setting up an AWS account
 - The docker image based on Alpine now works with the demo docker-compose.yml setup
   - The S3 demo still requires the bigger image because the Alpine image doesn't include plugins
-- `--log-level` configuration is now always respected
-- Various bad IIIF requests now report a useful error rather than just crashing the request
+
+### Changed
+
+- The S3 plugin is no longer restricted to a single bucket; instead, the bucket
+  is part of the URL to match AWS's command-line tools:
+  `s3://bucket/prefix/key`
+  - This is also a backward-incompatible change from the previous way S3 URLs
+    had to be set up; see migration notes for details
+  - IDs should still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
+
+### Removed
+
+- DZI support is no longer worth the extra maintenance.  With major image
+  viewers like OpenSeadragon supporting IIIF, there's not a lot of need for
+  DZI anymore.
+- The IIIF URL setting (`--iiif-url`, `IIIFURL` setting in `rais.toml`, or
+  `RAIS_IIIFURL` environment variable) caused too much heartache across
+  multiple projects using RAIS.  RAIS can have its hostname set manually (which
+  may be necessary for situations where there's no way to pass this information
+  from the original request), but it's usually easiest to just let it infer
+  based on the requests and proxy headers.  See the migration notes.
+- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g., a
+  full URL would look something like
+  `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
+  with the default value
+  - This can be customized via a new setting, `IIIFWebPath`.
 
 ### Migration
 
-#### Base URL
-
-Assuming RAIS will infer the URL
-
-If you're setting IIIFURL in your `rais.toml`, remove it.  If you're setting `RAIS_IIIFURL` in the environment, stop
-  If you're using the `--iiif-url` command-line flag, don't
-  See the nginx example configuration in `docker/nginx.conf` for examples of
-  which headers will tell RAIS the request information
-  If you need to force a hostname, use `IIIFBaseURL` / `RAIS_IIIFBASEURL`
-
-#### IIIF Path
+- Instead of setting IIIFURL, try to let RAIS infer the URL (see [[On-Inferring-BaseURL]] for details)
+  - If you have to set a URL manually, use `IIIFBaseURL` and `IIIFWebPath`
+- If you were using the S3 plugin, you'll need to adjust your URLs to use the
+  canonical S3 format, e.g., `s3://bucket/prefix/key` rather than
+  `s3:prefix/key`.
 
 Release 3.3.1
 -----
