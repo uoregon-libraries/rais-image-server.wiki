@@ -30,6 +30,9 @@ features.
   actually setting up an AWS account
 - The docker image based on Alpine now works with the demo docker-compose.yml setup
   - The S3 demo still requires the bigger image because the Alpine image doesn't include plugins
+- JPEG quality now defaults to 75 instead of 80, and is configurable via
+  `JPGQuality` in `rais.toml`, `RAIS_JPGQUALITY` environment variable, or
+  `--jpg-quality` on the command line
 
 ### Changed
 
