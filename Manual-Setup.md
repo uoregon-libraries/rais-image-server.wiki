@@ -22,8 +22,8 @@ to your `PATH` when you run `go get ...`.
 
 ```bash
 cd ~
-curl -OL https://dl.google.com/go/go1.12.6.linux-amd64.tar.gz
-tar -xzf go1.12.6.linux-amd64.tar.gz
+curl -OL https://dl.google.com/go/go1.14.2.linux-amd64.tar.gz
+tar -xzf go1.14.2.linux-amd64.tar.gz
 ```
 
 Build

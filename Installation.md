@@ -12,12 +12,15 @@ installation, but it isn't particularly difficult in most cases.
 
 ### Prerequisites
 
+- pkg-config is needed for the Go-to-C bindings, e.g., `apt install pkg-config`
 - OpenJPEG 2.3 or later, and its dev headers.  e.g., `apt install libopenjp2-7-dev`
-- The [Go compiler](https://golang.org/dl/) must be downloaded.  It may need to
-  be on your production system, but it doesn't have to be a system-wide
-  installation, and it can be removed after compilation.
-- The RAIS source code must be cloned, e.g., `git clone
-  https://github.com/uoregon-libraries/rais-image-server.git`
+- A supported version of the [Go compiler](https://golang.org/dl/) must be
+  downloaded (most package managers have versions of Go which are outdated).
+  - If you're building on production, you have to download Go there, but it
+    doesn't have to be a system-wide installation, and it can be removed after
+    the build is complete if desired
+- The RAIS source code must be cloned, e.g.,
+  `git clone https://github.com/uoregon-libraries/rais-image-server.git`
 
 ### Compile
 
