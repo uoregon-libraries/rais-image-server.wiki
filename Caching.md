@@ -5,10 +5,11 @@ info.json responses
 ---
 
 We've implemented a simple LRU cache for info.json responses, which holds
-10,000 entries by default.  The info.json data is very small, making this a
-fairly efficient cache.  Of course, the info.json data is very easy to
-generate, so the value of caching is questionable, but it may help reduce file
-IO when traffic is heavy.
+10,000 entries by default.  The cached data is extremely small, making this a
+very efficient cache: the data saved is under 50 bytes per info response.
+
+Of course, the info.json data is very easy to generate, so the value of caching
+may seem questionable, but it can reduce file IO when traffic is heavy.
 
 Image responses
 ---
@@ -16,7 +17,7 @@ Image responses
 The server can optionally cache generated tiles under specific circumstances,
 but doesn't inherently cache the other images such as thumbnails.  Tiles which
 are requested at a width and height of 1024 or below, in JPG format, can be
-cached by setting TileCacheLen in /etc/rais.toml, or the RAIS_TILECACHELEN
+cached by setting `TileCacheLen` in `/etc/rais.toml`, or the `RAIS_TILECACHELEN`
 environment variable.  This is disabled by default.
 
 Setting the tile cache length to anything greater than zero will enable the
