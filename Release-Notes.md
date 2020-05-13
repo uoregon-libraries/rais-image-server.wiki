@@ -42,6 +42,10 @@ features.
   - This is also a backward-incompatible change from the previous way S3 URLs
     had to be set up; see migration notes for details
   - IDs should still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
+- Decoder plugins no longer have to expose ImageDecoders; they just register
+  their decoder functions directly
+- DecodeFunc (which decoder plugins use when calling `img.RegisterDecoder`)
+  receives a URL instead of a file path to allow for non-file images
 
 ### Removed
 
@@ -67,6 +71,13 @@ features.
 - If you were using the S3 plugin, you'll need to adjust your URLs to use the
   canonical S3 format, e.g., `s3://bucket/prefix/key` rather than
   `s3:prefix/key`.
+- Any plugins which register decoders will need to be changed to expose their
+  decode handlers rather than defining an `ImageDecoders` function.  The
+  easiest way to understand how this works is in [the ImageMagick plugin]().
+  - Change any `DecodeFunc` implementations to receive `rais/src/img.Streamer`
+    instead of a file path.  They can use `Streamer.Location()` to determine if
+    they handle the Streamer's object, e.g. by pulling the object's extension:
+    `ext := filepath.Ext(Streamer.Location().Path)`
 
 Release 3.3.1
 -----
