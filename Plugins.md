@@ -142,6 +142,14 @@ should return `nil, plugins.ErrSkipped`.  This indicates to RAIS that the
 plugin didn't fail, but simply chose to avoid trying to handle the given
 pattern and handler.
 
+### `PurgeCaches`
+
+TODO
+
+### `ExpireCachedImage`
+
+TODO
+
 ### `Teardown`
 
 `func Teardown()`
@@ -150,13 +158,88 @@ All plugins may define a Teardown function for handling any necessary cleanup.
 This is called when RAIS is about to exit, though it is not guaranteed to be
 called (for instance, if power goes out or the server is force-killed).
 
-### `IDToPath`
+Custom Streamers and Decoders
+---
 
-`func IDToPath(id iiif.ID) (path string, err error)`
+In addition to exposing the above functions, plugins may register Streamers and
+Decoders in their Initialize methods.  Though registration could technically
+occur elsewhere, it is almost guaranteed not to work and could instead cause
+problems.
 
-If the given ID isn't handled by this plugin, `plugins.ErrSkipped` should be
-returned by the plugin (the `path` returned will be ignored).
+### Technical documentation
 
-The first plugin which returns a nil error "wins".  If there are multiple
-plugins trying to convert IDs to paths, you must be sure you put them in a
-sensible order.
+The low-level technical documenation, including interfaces you must implement,
+should always be determined by running `go doc` from the RAIS project directory
+so you know you're looking at the Decoder interface you need to support for the
+version of RAIS your plugin is targeting.  Additionally, the documentation
+discovered by `go doc` will always be more up-to-date than this wiki.
+
+The package name that's relevant for Streamers and Decoders is `rais/src/img`.
+`go doc` is itself well-documented, but here are a few examples to help:
+
+```bash
+# Get a quick overview of what exists in the "img" package
+go doc rais/src/img
+
+# Get all documentation for everything in the "img" package (note that some of
+# this will not be relevant to creating a plugin)
+go doc --all rais/src/img
+
+# Get a detailed view of the Streamer interface
+go doc rais/src/img.Streamer
+
+# Get a detailed view of the Decoder interface
+go doc rais/src/img.Decoder
+```
+
+### Streamers
+
+At a high level, a Streamer is a type that can read, seek, report some basic
+metadata, and be closed by RAIS.  The default Streamer RAIS uses simply opens a
+File and exposes it.
+
+Plugins which stream from non-filesystem sources have to register a
+StreamReader with RAIS.  The StreamReader examines a URL and returns an
+OpenStreamFunc bound to the given URL if the plugin reads from the given URL.
+The OpenStreamFunc, once called, returns a Streamer ready for use.  All this
+indirection means that RAIS doesn't have to actually open any files until it's
+ready to use them, while still being able to determine if something is
+available to open them in the first place.
+
+For a more concrete example, consider the built-in FileStream:
+
+- When the RAIS server starts, `img`'s `RegisterStreamReader(fileStreamReader)` is
+  called, telling the `img` package that `fileStreamReader` should be added to
+  the list of StreamReader functions.
+- At some point, a user requests `blah.jp2`
+  - By default, when RAIS is sent a request for an asset that doesn't have a
+    full URL, "file://" and the TilePath are prepended to it, e.g., `blah.jp2`
+    becomes `file:///var/local/images/blah.jp2`
+- All StreamReaders are consulted - with no other plugins, the only one will be
+  `fileStreamReader`, which can be found in `src/cmd/rais-server/register.go`
+- The requested URL has the `file` scheme, so `fileStreamReader` returns an
+  anonymous `OpenStreamFunc` bound to the URL so that RAIS can call that
+  function when it's ready to actually open the stream
+- The result of calling an `OpenStreamFunc` is always a Streamer, in this
+  case an instantiated `FileStream` (which is defined in
+  `src/img/file_stream.go`)
+
+And example of a custom streamer can be found in the
+[S3 streamer plugin](TODO).
+
+### Decoders
+
+A Decoder handles all the actual image manipulation: reading, cropping, getting
+image dimensions, etc.  A Decoder reads from a Streamer, and generally
+shouldn't resort to direct filesystem access even when the Streamer's data is
+locally available.
+
+Decoders are handled very similarly to Streamers in how they're registered with
+RAIS: a plugin registers a `DecodeHandler` via
+`RegisterDecodeHandler()`.  A DecodeHandler is given a Streamer and returns
+a `DecodeFunc` which is bound to the given Streamer.  When the
+`DecodeFunc` is called, it returns a Decoder, ready to be used to
+manipulate and return image data.
+
+An example of a custom decoder can be seen in the
+[ImageMagick decoder plugin](TODO).
