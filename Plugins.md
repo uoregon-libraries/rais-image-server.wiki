@@ -50,9 +50,9 @@ The example Plugins may be built all at once (`make plugins`) or individually
 
 ### S3 Images
 
-The s3-images plugin is a production-ready plugin that pulls images from S3 on
-demand.  As it's a production-ready plugin, comprehensive documentation is
-found on the [[S3 Images Plugin]] page.
+The s3-images plugin is a production-ready plugin that reads images directly
+from an S3 endpoint.  As it's a production-ready plugin, comprehensive
+documentation is found on the [[S3 Images Plugin]] page.
 
 ### DataDog
 
@@ -60,9 +60,9 @@ The datadog plugin shows the use of WrapHandler (see below) by adding the
 DataDog tracing agent to all clients' requests.  This allows high-level
 performance monitoring with minimal code.
 
-This is mostly an example (though it is production-ready if the behavior
-makes sense for you), so the documentation is primarily contained within the
-[main.go](https://github.com/uoregon-libraries/rais-image-server/tree/develop/src/plugins/datadog/main.go) file.
+This is mostly an example, so the documentation is primarily contained within
+the plugin's source.  See
+[main.go](https://github.com/uoregon-libraries/rais-image-server/tree/develop/src/plugins/datadog/main.go).
 
 Plugin Variables / Functions
 ---
