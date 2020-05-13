@@ -110,14 +110,12 @@ for an example of that.
 `Initialize()` is run after the logger is set up (unlike Go's internal `init()`
 function), so you can safely use it.
 
-### `Enabled`
+### `Disabled`
 
-*Added in v3.1.0*
+`var Disabled bool`
 
-`var Enabled bool`
-
-Enabled lets a plugin state to the plugin manager that it is explicitly
-enabled.  If it's set to false, that typically means something happened in its
+Disabled lets a plugin state to the plugin manager that it is explicitly
+disabled.  If it's set to true, that typically means something happened in its
 `Initialize()` function that prevented it from being usable.  The S3 plugin
 uses this to prevent its exposed functions from being used when bad
 configuration is detected, for instance.
