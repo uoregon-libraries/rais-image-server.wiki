@@ -49,6 +49,9 @@ features.
 
 ### Removed
 
+- The "external images" plugin has been removed - it's insecure, it's poor
+  code, and now that there are real plugins included, it's not worth
+  maintaining even as an example.
 - DZI support is no longer worth the extra maintenance.  With major image
   viewers like OpenSeadragon supporting IIIF, there's not a lot of need for
   DZI anymore.

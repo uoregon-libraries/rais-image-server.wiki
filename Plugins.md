@@ -11,11 +11,6 @@ entry in `/etc/rais.toml`, an environment variable named RAIS_PLUGINS, or a
 command-line flag, `--plugins`.  However they're configured, plugins must be
 explicitly loaded (unlike in v3.0.x where they auto-loaded).
 
-**Note**: the external images plugin is *not secure*.  It is meant for
-demonstration only, and should not be used in a live server.  It's safe to
-build so long as you just don't configure plugins to all load blindly (or else
-remove it prior to running RAIS: `rm plugins/external-images.so`)
-
 **Note II**: To revert to the v3.0.x plugin-loading behavior, simply set
 Plugins to "*.so" (or `export RAIS_PLUGINS="*.so"`).  This will load all
 plugins in the plugins directory in order of their filenames.
@@ -39,7 +34,7 @@ General behavior of plugins:
     them all via a wildcard pattern, a naming scheme such as `00-name.so` may
     make sense (replacing `00` with a two-digit load order value).
   - If you specify plugins individually (e.g.,
-    `Plugins=s3-images.so,external-images.so`), they're loaded in the order you
+    `Plugins=s3-images.so`), they're loaded in the order you
     specify.
 - If you specify the same plugin multiple times, even on accident (e.g.,
   `Plugins=s3-images.so,*.so`, RAIS won't start
@@ -52,18 +47,6 @@ Example plugins
 
 The example Plugins may be built all at once (`make plugins`) or individually
 (e.g., `make bin/plugins/s3-images.so`).
-
-### External Images
-
-The example external-images plugin showcases how a plugin might be built to
-alter how RAIS interprets certain IDs.  The example allows external images to
-be downloaded and converted to JP2s on the fly.  Though it would be an unusual
-use-case, this sort of plugin (with some tweaks) could provide IIIF image
-features for external images you don't control, as happens with third-party
-digital asset management systems.
-
-To see how to use this plugin, see our [[External Images Plugin]]
-documentation.  Note that this plugin is not production-ready.
 
 ### S3 Images
 
