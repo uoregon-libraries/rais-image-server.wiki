@@ -44,10 +44,14 @@ instructions, though those may not always stay in sync.
 
 ### Non-JP2 support
 
-If you want to handle more than just JP2s, you'll need ImageMagick
-libraries and headers, e.g., `dnf install -y ImageMagick-devel` and you'll have
-to manually compile the Image Magic decoder plugin: `make
-bin/plugins/imagick-decoder.so`
+If you want to handle more than just JP2s, you'll need ImageMagick libraries
+and headers, and you'll have to manually compile the Image Magic decoder
+plugin.  e.g.:
+
+```bash
+sudo apt install libmagickcore-dev
+make bin/plugins/imagick-decoder.so
+```
 
 **Note**: Very large images which are not in the recommended JP2 format *will
 be very slow* to decode.  If you can't generate JP2s, RAIS will not go fast
