@@ -36,11 +36,12 @@ features.
 
 ### Changed
 
-- The S3 plugin is no longer restricted to a single bucket; instead, the bucket
-  is part of the URL to match AWS's command-line tools:
+- There is no longer a separate S3 plugin.  RAIS now supports S3 by default,
+  simply by using a properly-constructed canonical S3 URL
+- Speaking of which, S3 URLs now match AWS's command-line tools:
   `s3://bucket/prefix/key`
-  - This is also a backward-incompatible change from the previous way S3 URLs
-    had to be set up; see migration notes for details
+  - This is a backward-incompatible change from the previous way S3 URLs had to
+    be set up; see migration notes for details
   - IDs should still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
 - Decoder plugins no longer have to expose ImageDecoders; they just register
   their decoder functions directly
@@ -49,6 +50,10 @@ features.
 
 ### Removed
 
+- The S3 plugin has been removed - its "download and serve" approach was too
+  slow for most situations compared to streaming pieces of a JP2 as needed.  As
+  noted above, RAIS now supports S3 without a plugin, but it doesn't download
+  files locally anymore.
 - The "external images" plugin has been removed - it's insecure, it's poor
   code, and now that there are real plugins included, it's not worth
   maintaining even as an example.
@@ -71,7 +76,7 @@ features.
 
 - Instead of setting IIIFURL, try to let RAIS infer the URL (see [[On-Inferring-BaseURL]] for details)
   - If you have to set a URL manually, use `IIIFBaseURL` and `IIIFWebPath`
-- If you were using the S3 plugin, you'll need to adjust your URLs to use the
+- If you were using S3 assets, you'll need to adjust your URLs to use the
   canonical S3 format, e.g., `s3://bucket/prefix/key` rather than
   `s3:prefix/key`.
 - Any plugins which register decoders will need to be changed to expose their

@@ -1,14 +1,15 @@
 RAIS - Installation
 ===
 
+RAIS can be installed using Docker or manual compilation.  Pick the method that
+suits your architecture best, because both installation options should be
+pretty trivial.
+
 Manual Installation
 ---
 
-RAIS is most easily installed by using Docker, but has a simple enough setup
-that manual installation can be preferable.
-
-Some understanding of Linux is necessary for a manual / bare-metal
-installation, but it isn't particularly difficult in most cases.
+Some linux understanding is helpful for compiling and installing RAIS manually,
+but this is by far the best method if you aren't already familiar with Docker.
 
 ### Prerequisites
 
@@ -22,25 +23,49 @@ installation, but it isn't particularly difficult in most cases.
 - The RAIS source code must be cloned, e.g.,
   `git clone https://github.com/uoregon-libraries/rais-image-server.git`
 
+Installing and using Go is trivial, but its documentation can be a bit painful
+to newcomers.  If you only need Go for RAIS, all you need to do after you've
+installed pkg-config and openjpeg is the following:
+
+```bash
+# Download the latest stable Go version for your architecture and "install"
+# into your home directory
+cd ~
+curl -OL https://dl.google.com/go/go1.14.4.linux-amd64.tar.gz
+tar -xzf ~/go1.14.4.linux-amd64.tar.gz
+
+# Add the go binary to your path
+export PATH=$PATH:~/go/bin
+
+# Grab the RAIS codebase
+git clone https://github.com/uoregon-libraries/rais-image-server.git
+```
+
 ### Compile
 
 Go to the location where RAIS source code lives, and run `make` to build RAIS
-and all plugins.  If you don't want any plugins, running `make rais-server`
-will suffice, and is a bit faster.
+and all but the Image Magick plugin.  If you don't want any plugins, running
+`make rais-server` will suffice, and is slightly faster.  All compiled binaries
+will live in a `bin` folder at the root of the RAIS project.  You'll want to
+copy `bin/rais-server` to your final production location, as well as any
+plugins in `bin/plugins/`.
 
-From the RAIS root directory, `bin/rais-server` and any desired plugins from
-`bin/plugins` need to be copied to the production server.
-
-If you have a "build server" with the same OS and architecture as your
-production server, you can compile RAIS there, and then copy it up to the
-production server.  Production will only need the core OpenJPEG libraries, not
-the dev headers, and it will not need any of the Go compiler tools.
+### systemd
 
 RAIS includes a systemd service file in `rh_config/rais.service` which we use
 to ensure RAIS is always started on reboot.
 
+### Configuration
+
+See `rais-example.toml` for the best source of documentation.  Copy that into
+`/etc/rais.toml` or set up your systemd unit file to export environment
+variables as needed.
+
+### RHEL 7 Installation
+
 Very low-level, step-by-step details can be found in our [[Manual Setup]]
-instructions, though those may not always stay in sync.
+instructions, though those may not always stay in sync, and are geared toward
+using RAIS with Open ONI.
 
 ### Non-JP2 support
 
@@ -59,6 +84,12 @@ without a monstrous cache.
 
 Docker
 ---
+
+Though the Docker image removes the need to install any system packages, it is
+not a silver bullet!  Because RAIS is so easy to install on bare metal, the
+Docker installation is only recommended for demos or for teams that already
+know the various ins and outs of running containers in a production
+environment.
 
 ### Pre-requisites
 

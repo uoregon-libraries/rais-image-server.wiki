@@ -26,7 +26,7 @@ perfect and will not require tweaking, but if you want to have a more focused
 ### Alpine
 
 The Alpine image is extremely small: under twenty megabytes.  It doesn't have
-*any* plugins by default, however.  Its size makes it perfect for quickly
+*any* plugins by default, but its size makes it perfect for quickly
 grabbing it and running, and the recipe is a great starting point for building
 a custom image that's targeted to your precise needs.
 
@@ -59,7 +59,7 @@ configuration file inside the container at `/etc/rais.toml`.
 docker run --rm \
   -v "$(pwd)/docker/images":/var/local/images \
   -v "$(pwd)/rais-example.toml":/etc/rais.toml \
-  uolibraries/rais:3-alpine
+  uolibraries/rais:4-alpine
 
 # Use environment variables to override parts of the config file so you only
 # set up the tracer plugin and avoid all the others:
@@ -69,5 +69,5 @@ docker run --rm \
   -e "RAIS_PLUGINS=json-tracer.so" \
   -e "RAIS_TRACEROUT=/tmp/trace.json" \
   -e "RAIS_TRACERFLUSHSECONDS=90" \
-  uolibraries/rais:3
+  uolibraries/rais:4
 ```
