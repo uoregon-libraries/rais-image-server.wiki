@@ -8,8 +8,9 @@ We've implemented a simple LRU cache for info.json responses, which holds
 10,000 entries by default.  The cached data is extremely small, making this a
 very efficient cache: the data saved is under 50 bytes per info response.
 
-Of course, the info.json data is very easy to generate, so the value of caching
-may seem questionable, but it can reduce file IO when traffic is heavy.
+The info.json data is very easy to generate, so the value of caching may seem
+questionable, but it can slightly reduce local file IO when traffic is heavy,
+and more importantly network IO if you use an object store for your images.
 
 Image responses
 ---
