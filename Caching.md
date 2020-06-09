@@ -92,28 +92,3 @@ This won't be the smartest cache, but it will help when search results pages
 are used on large collections.  It is highly advisable that the `htcacheclean`
 tool be used in tandem with Apache cache directives, and it's probably worth
 reading [the Apache caching guide](http://httpd.apache.org/docs/2.2/caching.html).
-
-S3 Plugin
----
-
-If the S3 plugin is in use (see [[Plugins]] for details), RAIS will cache
-images in order to avoid huge latencies.  The S3 plugin allows you to specify
-the location where S3 files will be cached.  You should ensure this cache is
-cleaned regularly to avoid filling up disk.  RAIS can have its cache purged
-while running via the admin endpoint (see [[Administration]]), but this is
-meant to avoid manually trying to purge the cache when files are changing in
-your S3 storage; it's not necessarily going to keep your disk usage down if you
-have huge numbers of files which typically need to live for a long time.
-
-It is our goal to make this more automated in the future, but for now the
-easiest solution is probably to simply delete the oldest files on a regular
-basis.
-
-There is no way to avoid the cache through any kind of configuration.  If you
-want to prevent caching S3 images, you'd need to build your own plugin.  It is
-highly recommended you don't do this, however.  Even when S3 is fast and in the
-same availability zone as our EC2 instance, it can take 1/2 second to grab the
-image and process it.  Remember that this isn't a per-person cost; it's
-per-image-tile.  A user who pans and zooms even just a ten-megapixel image can
-easily request 50 or more tiles.  Not only would it be far slower than normal
-to skip caching, it could cause S3 costs to skyrocket.

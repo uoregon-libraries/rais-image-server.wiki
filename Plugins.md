@@ -128,8 +128,8 @@ function), so you can safely use it.
 
 Disabled lets a plugin state to the plugin manager that it is explicitly
 disabled.  If it's set to true, that typically means something happened in its
-`Initialize()` function that prevented it from being usable.  The S3 plugin
-uses this to prevent its exposed functions from being used when bad
+`Initialize()` function that prevented it from being usable.  The JSON tracer
+plugin uses this to prevent its exposed functions from being used when bad
 configuration is detected, for instance.
 
 ### `WrapHandler`

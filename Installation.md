@@ -105,8 +105,6 @@ environment.
    # Note that this URL is only used in the docker-compose demo, and *not* in a production setup!
    URL=http://mydemo.university.edu
    RAIS_LOGLEVEL=DEBUG
-   RAIS_S3CACHE=/var/tmp/rais
-   RAIS_S3ZONE=us-west-2
    RAIS_TILECACHELEN=1000
    RAIS_PLUGINS=s3-images.so
    ```
