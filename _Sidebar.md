@@ -4,6 +4,7 @@
     - [[Docker]] setup
     - [[Manual Setup]]
     - [[Configuration]]
+    - [[IIIF IDs]]
   - [[Docker Demo]]
   - [[How To Encode JP2s]]
 - [[Performance]]
