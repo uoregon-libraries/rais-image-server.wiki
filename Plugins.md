@@ -136,15 +136,16 @@ configuration is detected, for instance.
 
 `func WrapHandler(pattern string, handler http.Handler) (http.Handler, error)`
 
-WrapHandler is called twice in RAIS: once for the main IIIF handler, and once
-for the `/version` handler.  It is meant only as a very high-level wrapper for
-the moment, and doesn't (easily) allow adding custom handlers to RAIS.
+WrapHandler is called in the main IIIF handler, which occurs each time a user
+requests any IIIF image or info.json data from RAIS.  It is meant only as a
+very high-level wrapper for the moment, and doesn't (easily) allow adding
+custom handlers to RAIS.
 
 A plugin implementing WrapHandler can use the pattern to identify the path
 being wrapped -- though the IIIF path is variable, so this can be used for
 logging or other "identity" logic, but not easily for filtering.  The handler
 passed in is the current state of the handler.  A wrapper could add middleware,
-logging, etc.  See the datadog plugin for an example.
+logging, etc.  See the JSON tracer or datadog plugins for examples.
 
 Any number of plugins can implement WrapHandler.  Each plugin's returned
 handler is sent to the next plugin in the list.
