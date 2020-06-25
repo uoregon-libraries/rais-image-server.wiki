@@ -11,8 +11,8 @@ Unreleased (4.0.0)
 -----
 
 The upcoming release, code-named "Next Release", makes several major changes
-that will affect backward-compatibility.  Stick with 3.3.x if you need these
-features.
+that will significantly affect backward-compatibility for some users.  Stick
+with 3.3.x if you need these features.
 
 ### Fixed
 
@@ -50,6 +50,10 @@ features.
 
 ### Removed
 
+- The IDToPath plugin hook has been removed and has not been replaced with
+  anything equivalent yet; it was too tied to the idea of serving local
+  filesystem images only.  Some sort of ID-to-URL plugin hook is anticipated
+  soon, however.
 - The S3 plugin has been removed - its "download and serve" approach was too
   slow for most situations compared to streaming pieces of a JP2 as needed.  As
   noted above, RAIS now supports S3 without a plugin, but it doesn't download
@@ -74,18 +78,28 @@ features.
 
 ### Migration
 
-- Instead of setting IIIFURL, try to let RAIS infer the URL (see [[On-Inferring-BaseURL]] for details)
-  - If you have to set a URL manually, use `IIIFBaseURL` and `IIIFWebPath`
-- If you were using S3 assets, you'll need to adjust your URLs to use the
-  canonical S3 format, e.g., `s3://bucket/prefix/key` rather than
-  `s3:prefix/key`.
-- Any plugins which register decoders will need to be changed to expose their
-  decode handlers rather than defining an `ImageDecoders` function.  The
-  easiest way to understand how this works is in [the ImageMagick plugin]().
-  - Change any `DecodeFunc` implementations to receive `rais/src/img.Streamer`
-    instead of a file path.  They can use `Streamer.Location()` to determine if
-    they handle the Streamer's object, e.g. by pulling the object's extension:
-    `ext := filepath.Ext(Streamer.Location().Path)`
+- `IIIFWebPath` defaults to `/iiif` now - change if it you want a different
+  base path for RAIS
+- Instead of setting `IIIFURL`, you may be able to let RAIS infer the URL (see
+  [[On-Inferring-BaseURL]] for details)
+  - If you have to set a URL manually, use `IIIFBaseURL`
+- If you were using S3 assets:
+  - You'll need to adjust your URLs to use the canonical S3 format, e.g.,
+    `s3://bucket/prefix/key` rather than `s3:prefix/key`.
+  - You no longer need (or can use) the S3 plugin: s3 ids are supported out of
+    the box now, and are streamed from the object store, not copied locally
+  - New settings are needed to make RAIS talk to cloud services in a more
+    consistent manner.  See the "Object Stores" section of our
+    [[Configuration]] documentation.
+- Any plugins which register decoders will need to be rewritten.  See
+  [[Plugins]] for details about how to define and register a Decoder.
+- If you relied on the external images plugin for anything critical, you will
+  have to build your own version of it using the Streamer interfaces (see
+  [[Plugins]]).  This plugin was insecure, and changes to RAIS meant it would
+  need to be rewritten as a Streamer, which wasn't worth the effort for a
+  plugin that nobody should have used to begin with.
+- If you were relying on the IDToPath plugin hook, there is no migration path
+  currently, and an older version of RAIS must be used
 
 Release 3.3.1
 -----
