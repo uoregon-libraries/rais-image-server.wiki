@@ -4,36 +4,25 @@ Release notes
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
 
+Starting with release 4.0.0, this changelog is being updated to a loose version
+of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+
 Unreleased (4.0.0)
 -----
 
 The upcoming release, code-named "Next Release", makes several major changes
-that will affect backward-compatibility.  Stick with 3.3.x if you need these
-features:
+that will significantly affect backward-compatibility for some users.  Stick
+with 3.3.x if you need these features.
 
-- Removes the DZI support.  With major image viewers like Open Seadragon
-  supporting IIIF, this experiment is no longer worth the maintenance costs.
-- There is no IIIFURL setting anymore.  This caused too much heartache across
-  multiple projects using RAIS.  RAIS can have its hostname set manually, but
-  it's easier to just let it infer based on the requests and proxy headers.
-  - If you're setting IIIFURL in your `rais.toml`, remove it
-  - If you're setting `RAIS_IIIFURL` in the environment, stop
-  - If you're using the `--iiif-url` command-line flag, don't
-  - If you need to force a hostname, use `IIIFBaseURL` / `RAIS_IIIFBASEURL`
-- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g.,
-  a full URL would look something like
-  `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
-  with the default value.  This can be customized via a new setting,
-  `IIIFWebPath`.
-- The S3 plugin is no longer restricted to a single bucket; instead, the bucket
-  is part of the URL to match AWS's command-line tools:
-  `s3://bucket/prefix/key`
-  - IDs must still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
-
-There are also a few useful improvements and fixes:
+### Fixed
 
 - IIIF URL parsing is now more permissive in cases where a slash is in an
   image's identifier, and it didn't get escaped properly for any reason
+- Various bad IIIF requests now report a useful error rather than just crashing the request
+- `--log-level` configuration is now always respected
+
+### Added
+
 - S3 assets can be pulled from a custom S3-compatible endpoint instead of AWS
   by setting `S3Endpoint` in your configuration file, or the environment
   variable `RAIS_S3ENDPOINT`
@@ -41,8 +30,76 @@ There are also a few useful improvements and fixes:
   actually setting up an AWS account
 - The docker image based on Alpine now works with the demo docker-compose.yml setup
   - The S3 demo still requires the bigger image because the Alpine image doesn't include plugins
-- `--log-level` configuration is now always respected
-- Various bad IIIF requests now report a useful error rather than just crashing the request
+- JPEG quality now defaults to 75 instead of 80, and is configurable via
+  `JPGQuality` in `rais.toml`, `RAIS_JPGQUALITY` environment variable, or
+  `--jpg-quality` on the command line
+
+### Changed
+
+- There is no longer a separate S3 plugin.  RAIS now supports S3 by default,
+  simply by using a properly-constructed canonical S3 URL
+- Speaking of which, S3 URLs now match AWS's command-line tools:
+  `s3://bucket/prefix/key`
+  - This is a backward-incompatible change from the previous way S3 URLs had to
+    be set up; see migration notes for details
+  - IDs should still be escaped, e.g., `s3:%2F%2Fbucket%2Fprefix%2Fkey`.
+- Decoder plugins no longer have to expose ImageDecoders; they just register
+  their decoder functions directly
+- DecodeFunc (which decoder plugins use when calling `img.RegisterDecoder`)
+  receives a URL instead of a file path to allow for non-file images
+
+### Removed
+
+- The IDToPath plugin hook has been removed and has not been replaced with
+  anything equivalent yet; it was too tied to the idea of serving local
+  filesystem images only.  Some sort of ID-to-URL plugin hook is anticipated
+  soon, however.
+- The S3 plugin has been removed - its "download and serve" approach was too
+  slow for most situations compared to streaming pieces of a JP2 as needed.  As
+  noted above, RAIS now supports S3 without a plugin, but it doesn't download
+  files locally anymore.
+- The "external images" plugin has been removed - it's insecure, it's poor
+  code, and now that there are real plugins included, it's not worth
+  maintaining even as an example.
+- DZI support is no longer worth the extra maintenance.  With major image
+  viewers like OpenSeadragon supporting IIIF, there's not a lot of need for
+  DZI anymore.
+- The IIIF URL setting (`--iiif-url`, `IIIFURL` setting in `rais.toml`, or
+  `RAIS_IIIFURL` environment variable) caused too much heartache across
+  multiple projects using RAIS.  RAIS can have its hostname set manually (which
+  may be necessary for situations where there's no way to pass this information
+  from the original request), but it's usually easiest to just let it infer
+  based on the requests and proxy headers.  See the migration notes.
+- Since there's no IIIFURL setting, the path now defaults to `/iiif`; e.g., a
+  full URL would look something like
+  `http://localhost:12415/iiif/jp2tests%2Fsn00063609-19091231.jp2/full/512,512/0/default.jpg`
+  with the default value
+  - This can be customized via a new setting, `IIIFWebPath`.
+
+### Migration
+
+- `IIIFWebPath` defaults to `/iiif` now - change if it you want a different
+  base path for RAIS
+- Instead of setting `IIIFURL`, you may be able to let RAIS infer the URL (see
+  [[On-Inferring-BaseURL]] for details)
+  - If you have to set a URL manually, use `IIIFBaseURL`
+- If you were using S3 assets:
+  - You'll need to adjust your URLs to use the canonical S3 format, e.g.,
+    `s3://bucket/prefix/key` rather than `s3:prefix/key`.
+  - You no longer need (or can use) the S3 plugin: s3 ids are supported out of
+    the box now, and are streamed from the object store, not copied locally
+  - New settings are needed to make RAIS talk to cloud services in a more
+    consistent manner.  See the "Object Stores" section of our
+    [[Configuration]] documentation.
+- Any plugins which register decoders will need to be rewritten.  See
+  [[Plugins]] for details about how to define and register a Decoder.
+- If you relied on the external images plugin for anything critical, you will
+  have to build your own version of it using the Streamer interfaces (see
+  [[Plugins]]).  This plugin was insecure, and changes to RAIS meant it would
+  need to be rewritten as a Streamer, which wasn't worth the effort for a
+  plugin that nobody should have used to begin with.
+- If you were relying on the IDToPath plugin hook, there is no migration path
+  currently, and an older version of RAIS must be used
 
 Release 3.3.1
 -----
