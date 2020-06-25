@@ -56,3 +56,28 @@ OpenSeadragon) will look something like this:
 Your server must be configured such that this URL gets to RAIS.  RAIS doesn't
 need to be listening on port 8443; it just needs to have the request make its
 way to RAIS eventually, via proxies or otherwise.
+
+### Object Stores
+
+To use S3, you must have a working AWS environment, which means the following environment variables must be set:
+
+- `AWS_ACCESS_KEY_ID`, your access key
+- `AWS_SECRET_ACCESS_KEY`, your secret key
+- `AWS_REGION`, e.g., `us-west-2`
+- `AWS_SESSION_TOKEN`, optional, but some setups may need this
+
+You may also need to set the following if you're using an S3-compatible backend that isn't AWS:
+
+- `RAIS_S3_ENDPOINT`, e.g., `minio.uoregon.edu:9000`
+- `RAIS_S3_DISABLESSL`, "true" to use a backend that doesn't have/need SSL
+- `RAIS_S3_FORCEPATHSTYLE`, "true" to use the "path" style, often required for custom backends like minio
+
+Using other object stores is possible, but untested.  We use gocloud.dev for
+our object store "engine", and it has some documentation on setting up your
+environment for different providers at
+[https://gocloud.dev/howto/blob](https://gocloud.dev/howto/blob).
+
+**Note**: object stores are inherently slower than local filesystems.  You will
+want to verify that the access speeds are acceptable before committing to this
+course.  You should also consider using the built-in tile [[Caching]], or
+using a dedicated cache that sits in front of RAIS, such as varnish.
