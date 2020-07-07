@@ -33,6 +33,8 @@ with 3.3.x if you need these features.
 - JPEG quality now defaults to 75 instead of 80, and is configurable via
   `JPGQuality` in `rais.toml`, `RAIS_JPGQUALITY` environment variable, or
   `--jpg-quality` on the command line
+- A new setting, `SchemeMap`, which can be used to create a fake scheme for
+  IIIF ids.  See `rais-example.toml` or [[Configuration]] for details.
 
 ### Changed
 
@@ -47,6 +49,10 @@ with 3.3.x if you need these features.
   their decoder functions directly
 - DecodeFunc (which decoder plugins use when calling `img.RegisterDecoder`)
   receives a URL instead of a file path to allow for non-file images
+- RAIS now treats all IIIF ids as a URL to an image.  This is transparent for
+  people strictly using the filesystem (RAIS converts path-only data to a
+  "file://" URL under the hood), but can be useful to understand when switching
+  to something like S3 storage.  See [[IIIF IDs]] for more information.
 
 ### Removed
 
@@ -100,6 +106,8 @@ with 3.3.x if you need these features.
   plugin that nobody should have used to begin with.
 - If you were relying on the IDToPath plugin hook, there is no migration path
   currently, and an older version of RAIS must be used
+  - The new `SchemeMap` config setting may be useful if you only needed simple
+    transformations of the id
 
 Release 3.3.1
 -----
