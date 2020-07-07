@@ -49,6 +49,10 @@ with 3.3.x if you need these features.
   their decoder functions directly
 - DecodeFunc (which decoder plugins use when calling `img.RegisterDecoder`)
   receives a URL instead of a file path to allow for non-file images
+- RAIS now treats all IIIF ids as a URL to an image.  This is transparent for
+  people strictly using the filesystem (RAIS converts path-only data to a
+  "file://" URL under the hood), but can be useful to understand when switching
+  to something like S3 storage.  See [[IIIF IDs]] for more information.
 
 ### Removed
 
