@@ -81,3 +81,22 @@ environment for different providers at
 want to verify that the access speeds are acceptable before committing to this
 course.  You should also consider using the built-in tile [[Caching]], or
 using a dedicated cache that sits in front of RAIS, such as varnish.
+
+### Scheme Map
+
+This is a powerful setting that earns its own place in this document.
+
+(*Note that `SchemeMap` is documented in great depth in the example TOML file, too.*)
+
+The `SchemeMap` setting allows you to create IIIF ids that are completely
+opaque by turning a fake scheme into a URL prefix.  For instance, say you want
+to showcase images that all live in S3 in a path named "8675309", but you don't
+want everybody knowing your phone number.  Set up a map!
+
+    SchemeMap = "imgs=s3://bucket/8675309"
+
+Then an id of `imgs://jenny.jp2` will actually map to the URL `s3://bucket/8675309/jenny.jp2`.
+
+You can have multiple maps if needed, separated by a space:
+
+    SchemeMap = "imgs=s3://bucket/8675309 imgs2=gs://bucket/8675309"
