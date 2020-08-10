@@ -10,7 +10,7 @@ Configuration
 
 S3 configuration must be set up for RAIS either in a configuration file or the
 environment.  You should look at the example TOML file,
-[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/master/rais-example.toml),
+[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/main/rais-example.toml),
 for details on all configuration, but the S3 configuration details follow.
 Note that every configuration element can be specified in the TOML file or an
 environment variable, so they are listed both ways:
@@ -56,7 +56,7 @@ Developers
 ---
 
 The comments at the top of
-[main.go](https://github.com/uoregon-libraries/rais-image-server/blob/master/src/plugins/s3-images/main.go)
+[main.go](https://github.com/uoregon-libraries/rais-image-server/blob/main/src/plugins/s3-images/main.go)
 also have some helpful information and technical details.
 
 This plugin shows how you can access configuration from a plugin as well as

@@ -49,7 +49,7 @@ You can remove undesired capabilities from the list of what RAIS supports,
 which will prevent them from working if a client requests them.  This can be
 helpful to avoid denial-of-service vectors, such as the extremely slow GIF
 output (though this is now disabled by default).  See
-[cap-max.toml](https://github.com/uoregon-libraries/rais-image-server/blob/master/cap-max.toml)
+[cap-max.toml](https://github.com/uoregon-libraries/rais-image-server/blob/main/cap-max.toml)
 for an example that shows all currently supported features.
 
 info.json
