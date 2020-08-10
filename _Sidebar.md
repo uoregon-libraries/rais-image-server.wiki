@@ -3,6 +3,8 @@
   - [[Installation]]
     - [[Docker]] setup
     - [[Manual Setup]]
+    - [[Configuration]]
+    - [[IIIF IDs]]
   - [[Docker Demo]]
   - [[How To Encode JP2s]]
 - [[Performance]]
@@ -10,8 +12,6 @@
 - [[RAIS on Oregon News]]
 - [[Known Limitations]]
 - [[Plugins]]
-  - [[External Images Plugin]]
-  - [[S3 Images Plugin]]
 - [[Caching]]
 - [[Administration]]
 - [[Release Notes]]

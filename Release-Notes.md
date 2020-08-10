@@ -7,12 +7,12 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
-Unreleased (4.0.0)
+4.0.0
 -----
 
-The upcoming release, code-named "Next Release", makes several major changes
-that will significantly affect backward-compatibility for some users.  Stick
-with 3.3.x if you need these features.
+v4.0.0 makes several major changes that significantly affect
+backward-compatibility for some users.  Stick with 3.3.x if you need these
+features.
 
 ### Fixed
 

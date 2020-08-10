@@ -2,9 +2,11 @@ Red Hat RAIS installation and setup
 ===
 
 This guide may become out of sync with real-world setup, so *please* refer to
-the Dockerfile instead of this if you really need low-leve information!  This
-is literally being written solely to help **me**.  Nobody else.  And I have low
-standards, so if this is semi-mostly-close-enough, that's okay.
+[[Installation]] for general installation help, or the Dockerfile if you really
+need low-level information!
+
+This is primarily here to document how we use RAIS with our Open ONI site, as
+opposed to a general-purpose installation guide.
 
 Dependencies
 ---
@@ -22,8 +24,8 @@ to your `PATH` when you run `go get ...`.
 
 ```bash
 cd ~
-curl -OL https://dl.google.com/go/go1.12.6.linux-amd64.tar.gz
-tar -xzf go1.12.6.linux-amd64.tar.gz
+curl -OL https://dl.google.com/go/go1.14.2.linux-amd64.tar.gz
+tar -xzf go1.14.2.linux-amd64.tar.gz
 ```
 
 Build
@@ -59,8 +61,8 @@ vim /etc/rais.toml
 
 ```
 
-`TilePath` and `IIIIFURL` need to be changed.  `CapabilitiesFile` should
-probably be commented out or deleted.
+`TilePath`, `IIIFBaseURL` and `IIIFWebPath` should probably be changed.
+`CapabilitiesFile` should probably be commented out or deleted.
 
 Install the service
 ---
