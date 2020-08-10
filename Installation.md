@@ -115,7 +115,7 @@ If you pull RAIS from [Dockerhub](https://hub.docker.com/r/uolibraries/rais/),
 please note that you'll be getting the latest *stable* version.  It may not
 have the same features as the development version.  You can look at the latest
 stable version in github by browsing
-[our master branch](https://github.com/uoregon-libraries/rais-image-server/tree/master).
+[our main branch](https://github.com/uoregon-libraries/rais-image-server/tree/main).
 
 Running RAIS from Docker is fairly simple:
 
@@ -157,7 +157,7 @@ usual docker commands.
 
 You can also build an image locally via `make docker`.  This can take some time, but
 can be helpful if you need to manually build the codebase for development or if
-you simply want to use a branch other than master.
+you simply want to use a branch other than main.
 
 The image you build will be named "uolibraries/rais:latest-indev".  Use that
 instead of "uolibraries/rais" in the commands above, and make sure you use a
