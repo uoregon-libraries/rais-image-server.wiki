@@ -36,8 +36,12 @@ you should know and/or alter follow.
 - `IIIFBaseURL` has no default, as RAIS tries to infer the site's Base URL.  If
   set, this overrides the base URL RAIS reports when an `info.json` request is
   made.  If this is set, it must be set to a host (and optionally port) which
-  reaches RAIS.
+  reaches RAIS from the outside world.  e.g., if RAIS is listening on
+  `localhost:12415`, but nginx proxies `oregonnews.uoregon.edu/iiif` to RAIS,
+  `oregonnews.uoregon.edu` is the base URL.
 - `IIIFWebPath` specifies the base path RAIS handles, and defaults to `/iiif`.
+  This again must be set to the path that *reaches RAIS from the outside
+  world*, not necessarily what RAIS internally listens on.
 
 RAIS can often infer the host and port, but not the path.  If you need a path
 other than `/iiif`, you must set `IIIFWebPath` in `rais.toml`,
