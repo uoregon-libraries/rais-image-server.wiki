@@ -61,6 +61,8 @@ See `rais-example.toml` for the best source of documentation.  Copy that into
 `/etc/rais.toml` or set up your systemd unit file to export environment
 variables as needed.
 
+Some high-level information is also in our [[Configuration]] document.
+
 ### RHEL 7 Installation
 
 Very low-level, step-by-step details can be found in our [[Manual Setup]]
