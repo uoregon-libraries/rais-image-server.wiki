@@ -7,6 +7,20 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.0.1
+-----
+
+v4.0.1 fixes some minor issues
+
+### Fixed
+
+- The `TilePath` configuration setting is now properly enforced - it cannot be
+  blank or RAIS won't know where to find images using a `file://` URL
+- The main Docker image is now based on the golang image, meaning new builds
+  will be compiled with the latest Go release rather than whatever's specified
+  in the Dockerfile
+- Local docker builds are now named more consistently with dockerhub images
+
 4.0.0
 -----
 
