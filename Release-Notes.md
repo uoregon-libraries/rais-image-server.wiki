@@ -14,8 +14,8 @@ v4.0.1 fixes some minor issues
 
 ### Fixed
 
-- The `TilePath` configuration setting is now properly enforced - it cannot be
-  blank or RAIS won't know where to find images using a `file://` URL
+- The `TilePath` configuration setting is now properly enforced (it was allowed
+  to be empty, but RAIS can't find file-based images without a valid tile path)
 - The main Docker image is now based on the golang image, meaning new builds
   will be compiled with the latest Go release rather than whatever's specified
   in the Dockerfile
@@ -98,11 +98,17 @@ features.
 
 ### Migration
 
-- `IIIFWebPath` defaults to `/iiif` now - change if it you want a different
-  base path for RAIS
-- Instead of setting `IIIFURL`, you may be able to let RAIS infer the URL (see
-  [[On-Inferring-BaseURL]] for details)
-  - If you have to set a URL manually, use `IIIFBaseURL`
+- Settings:
+  - `IIIFURL` has been split into `IIIFBaseURL` and `IIIFWebPath`.  Using the
+    Historic Oregon Newspapers as an example, our `IIIFURL` used to be
+    `https://oregonnews.uoregon.edu/iiif/images`, so we now have the following
+    two declarations:
+    - `IIIFBaseURL = "https://oregonnews.uoregon.edu"`
+    - `IIIFWebPath = "/images/iiif"`
+  - Instead of setting `IIIFURL`, you may be able to let RAIS infer the URL (see
+    [[On-Inferring-BaseURL]] for details)
+  - As usual, check out `rais-example.toml` for all possible settings
+  - `IIIFWebPath` defaults to `/iiif` if you don't want to set it
 - If you were using S3 assets:
   - You'll need to adjust your URLs to use the canonical S3 format, e.g.,
     `s3://bucket/prefix/key` rather than `s3:prefix/key`.
