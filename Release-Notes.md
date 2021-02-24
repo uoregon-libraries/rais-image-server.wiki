@@ -19,6 +19,9 @@ v4.0.2 fixes a Catalina build bug and some minor issues
   somewhat true, it confuses IIIF clients (such as Open Seadragon) in some
   cases.
 - Deploy script works again
+
+### Changed
+
 - Docker builds no longer namespace the build images, since those aren't
   generally useful to publish
 
