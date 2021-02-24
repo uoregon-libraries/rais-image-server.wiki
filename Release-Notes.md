@@ -7,6 +7,21 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.0.2
+-----
+
+v4.0.2 fixes a Catalina build bug and some minor issues
+
+### Fixed
+
+- MacOS Catalina build problem fixed
+- Images that aren't tiled no longer report a single tile.  Though technically
+  somewhat true, it confuses IIIF clients (such as Open Seadragon) in some
+  cases.
+- Deploy script works again
+- Docker builds no longer namespace the build images, since those aren't
+  generally useful to publish
+
 4.0.1
 -----
 
