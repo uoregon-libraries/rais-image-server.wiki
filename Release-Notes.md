@@ -7,6 +7,28 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.1.0
+-----
+
+ImageMagick fixes
+
+### Fixed
+
+- Concurrent requests to non-JP2 images (using the ImageMagick plugin) no longer crash
+- Quieter logging in the image magick decoder plugin (debug level instead of
+  info and warning)
+
+### Migration
+
+- To fix the ImageMagick oddities, there are minor incompatibilities.  If for
+  some bizarre reason you were using `src/plugins/imagick-decoder/Image`'s
+  `Image()` or `CleanupResources()` functions, you can no longer do so.  Those
+  functions should never have been exported.  This violates semver, I'm aware,
+  but (a) it's a plugin, (b) it's a type that's only exposed because it's a
+  plugin, not because it's meant to be used directly, and (c) it has basically
+  no value outside of the RAIS codebase.  I think the risk of this breaking
+  others' code is zero.  Still, I'm not super happy to do this.
+
 4.0.2
 -----
 
