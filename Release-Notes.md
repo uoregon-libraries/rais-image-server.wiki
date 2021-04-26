@@ -7,6 +7,14 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.1.1
+-----
+
+### Fixed
+
+- RAIS no longer crashes on termination, so plugins can now run their Teardown
+  method successfully again
+
 4.1.0
 -----
 
