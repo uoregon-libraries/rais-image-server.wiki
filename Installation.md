@@ -29,10 +29,11 @@ installed pkg-config and openjpeg is the following:
 
 ```bash
 # Download the latest stable Go version for your architecture and "install"
-# into your home directory
+# into your home directory. Replace $version with the latest go version.
+export version=1.21.0
 cd ~
-curl -OL https://dl.google.com/go/go1.14.4.linux-amd64.tar.gz
-tar -xzf ~/go1.14.4.linux-amd64.tar.gz
+curl -OL https://dl.google.com/go/go$version.linux-amd64.tar.gz
+tar -xzf ~/go$version.linux-amd64.tar.gz
 
 # Add the go binary to your path
 export PATH=$PATH:~/go/bin
