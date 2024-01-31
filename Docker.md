@@ -47,7 +47,7 @@ Running
 
 Once you've chosen or built an image, running RAIS is trivial.  All settings are
 explained in
-[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/develop/rais-example.toml).
+[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/main/rais-example.toml).
 
 Use the environment variables or command-line flags, or else mount a custom
 configuration file inside the container at `/etc/rais.toml`.

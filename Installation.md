@@ -147,7 +147,7 @@ docker run -d \
 ```
 
 *The various configuration options are documented in the repository's
-[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/develop/rais-example.toml)
+[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/main/rais-example.toml)
 file.*
 
 On the first run, there will be a large download to get the image, but

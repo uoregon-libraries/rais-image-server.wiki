@@ -41,6 +41,6 @@ overrides in order to extend the available environment configuration options or
 even mount a custom `rais.toml` file into the container.
 
 For details on all configuration options available in core RAIS, see
-[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/develop/rais-example.toml).
+[rais-example.toml](https://github.com/uoregon-libraries/rais-image-server/blob/main/rais-example.toml).
 (Some plugin configuration options are not shown there - you'll want to review
 [[Plugins]] for more details)

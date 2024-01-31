@@ -235,7 +235,7 @@ separate application, such as the application which manages the images in the
 first place.
 
 An example form that posts a purge to RAIS can be seen in the S3 demo:
-https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/s3demo/admin.go.html#L13-L34
+https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/s3demo/admin.go.html#L13-L34
 
 Release 3.1.1
 -----

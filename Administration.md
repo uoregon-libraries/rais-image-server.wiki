@@ -4,9 +4,9 @@ RAIS Administration
 Starting with v3.2, RAIS has a rudimentary web-based administration API.  It
 defaults to listen on port 12416, rather than the main port, to allow easier
 prevention of undesired usage.  The
-[S3 Demo](https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/s3demo)
+[S3 Demo](https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/s3demo)
 exposes the administrative functionality via an
-[nginx rule](https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/s3demo/nginx.conf#L13-L15)
+[nginx rule](https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/s3demo/nginx.conf#L13-L15)
 so that you can see how it works in a safe environment.
 
 It currently has two endpoints: statistics and cache-purging.
@@ -31,4 +31,4 @@ lifespan, as may be the case when RAIS is run for an exhibit that only has a
 handful of images.
 
 An example form that posts a purge to RAIS can be seen in the S3 demo:
-https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/s3demo/admin.go.html#L13-L34
+https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/s3demo/admin.go.html#L13-L34

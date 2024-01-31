@@ -42,7 +42,7 @@ set up differently).
 However, starting from RAIS 4.0, proxies can set headers so RAIS will get the
 information the proxies were given, and can then construct full URLs properly.
 You can look at our sample nginx config in the docker demo
-[`docker/nginx.conf`](https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/nginx.conf)
+[`docker/nginx.conf`](https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/nginx.conf)
 to see how this works in nginx, but all headers RAIS respects are listed below:
 
 - `X-Forwarded-Host` tells RAIS to use this value in place of the hostname.

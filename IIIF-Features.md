@@ -65,7 +65,7 @@ custom resize values, etc.  To keep the system working on any URL, you can set
 the `@id` value in the custom JSON to `%ID%`.  Since IIIF ids are a full URL,
 changing paths, URLs, or ports will break custom info.json files unless you
 allow the system to fill in the ID.  See the
-[test info.json file in our repository](https://github.com/uoregon-libraries/rais-image-server/blob/develop/docker/images/testfile/test-world.jp2-info.json)
+[test info.json file in our repository](https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/images/testfile/test-world.jp2-info.json)
 for an example.
 
 An example INFO URL, would look like
