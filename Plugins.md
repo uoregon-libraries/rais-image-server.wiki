@@ -71,7 +71,7 @@ performance monitoring with minimal code.
 
 This is mostly an example, so the documentation is primarily contained within
 the plugin's source.  See
-[main.go](https://github.com/uoregon-libraries/rais-image-server/tree/develop/src/plugins/datadog/main.go).
+[main.go](https://github.com/uoregon-libraries/rais-image-server/tree/main/src/plugins/datadog/main.go).
 
 ### Image Magick Decoder
 
