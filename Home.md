@@ -3,7 +3,7 @@ Rodent-Assimilated Image Server
 
 ## Introduction
 
-![Gocutus, the RAIS mascot](https://raw.githubusercontent.com/uoregon-libraries/rais-image-server/develop/gocutus.png)
+![Gocutus, the RAIS mascot](https://raw.githubusercontent.com/uoregon-libraries/rais-image-server/main/gocutus.png)
 
 > RAISistance is futile!
 
