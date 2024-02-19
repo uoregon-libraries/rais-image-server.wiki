@@ -7,7 +7,7 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
-4.1.2
+4.1.3
 -----
 
 ### Fixed
@@ -21,6 +21,14 @@ of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
   - Note that there are vulnerabilities in some of these packages - these do
     not affect RAIS! Go's `govulncheck` verifies that there are multiple
     reported vulnerabilities, but none of the vulnerable code paths are in use.
+
+### Changed
+
+- `golint` has been deprecated, so we've replaced it with
+  [`revive`][revive-github]. You will have to install this if you want to do
+  development work.
+
+[revive-github]: <https://github.com/mgechev/revive>
 
 4.1.1
 -----
