@@ -7,6 +7,21 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.1.2
+-----
+
+### Fixed
+
+- RAIS is no longer using "git flow", as the overhead for a mostly solo project
+  was just too cumbersome, and hotfixing the "stable" branch (main) really
+  wasn't occurring often enough to justify that overhead.
+- Many dependencies have been updated, though the cloud components are still
+  pretty far behind what's current. These are used by very few people, so we
+  want to stick with what's known to be stable as opposed to bleeding-edge.
+  - Note that there are vulnerabilities in some of these packages - these do
+    not affect RAIS! Go's `govulncheck` verifies that there are multiple
+    reported vulnerabilities, but none of the vulnerable code paths are in use.
+
 4.1.1
 -----
 
