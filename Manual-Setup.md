@@ -14,13 +14,11 @@ Dependencies
 RAIS needs OpenJPEG with dev headers:
 
 ```bash
-yum install -y openjpeg2-devel
+dnf install -y openjpeg2-devel
 ```
 
 We need a relatively recent version of Go, not what RHEL has.  On the plus
-side, you can install this as *any* user, not just root.  In fact it's probably
-safer to install as a non-root user just so you aren't adding random binaries
-to your `PATH` when you run `go get ...`.
+side, you can install this as *any* user, not just root.
 
 ```bash
 cd ~
