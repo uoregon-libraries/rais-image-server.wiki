@@ -30,10 +30,11 @@ minimal:
 
 ### Compile
 
-Easy!  Just run `make` to get the RAIS binary and most plugins built.  If you
-need a plugin that's in `src/plugins`, but isn't build by default, simply run
-`make bin/plugins/[plugin name].so`.  Not that `imagick-decoder.so` requires
-the Image Magick development library, which has a *lot* of dependencies.
+Easy!  Just run `make` to build the RAIS binary and the JSON tracer plugin.  If
+you need a plugin that's in `src/plugins`, but isn't built by default, simply
+run `make bin/plugins/[plugin name].so`.  Not that `imagick-decoder.so`
+requires the Image Magick development library, which has a *lot* of
+dependencies.
 
 ### Run
 

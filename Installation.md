@@ -45,11 +45,11 @@ git clone https://github.com/uoregon-libraries/rais-image-server.git
 ### Compile
 
 Go to the location where RAIS source code lives, and run `make` to build RAIS
-and all but the Image Magick plugin.  If you don't want any plugins, running
-`make rais-server` will suffice, and is slightly faster.  All compiled binaries
-will live in a `bin` folder at the root of the RAIS project.  You'll want to
-copy `bin/rais-server` to your final production location, as well as any
-plugins in `bin/plugins/`.
+and the JSON tracer plugin.  If you don't want any plugins, running `make
+rais-server` will suffice, and is slightly faster.  All compiled binaries will
+live in a `bin` folder at the root of the RAIS project.  You'll want to copy
+`bin/rais-server` to your final production location, as well as any plugins in
+`bin/plugins/`.
 
 ### systemd
 
@@ -109,7 +109,7 @@ environment.
    URL=http://mydemo.university.edu
    RAIS_LOGLEVEL=DEBUG
    RAIS_TILECACHELEN=1000
-   RAIS_PLUGINS=s3-images.so
+   RAIS_PLUGINS=json-tracer.so
    ```
 
 ### Dockerhub

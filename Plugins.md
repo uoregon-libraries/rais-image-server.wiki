@@ -5,11 +5,11 @@ RAIS has a rudimentary plugin system in place based on the way Go plugins work.
 Developers looking to create a plugin should read [the Go plugin
 documentation](https://golang.org/pkg/plugin/).
 
-The simple plugins which don't have external dependencies are compiled via a
-standard `make` run.  The Image Magick plugin must be compiled manually because
-it requires external libraries which many people neither have nor need for RAIS
-to operate.  Compiling it is still fairly straightforward:
-`make bin/plugins/imagick-decoder.so`.
+A simple JSON tracer plugin is compiled via a standard `make` run. Other
+plugins must be compiled manually as they're either full of system dependencies
+(Image Magick) or examples that most users won't actually use (Datadog).
+Compiling plugins is still fairly straightforward, e.g., `make
+bin/plugins/imagick-decoder.so`.
 
 Plugins are enabled via a "Plugins" entry in `/etc/rais.toml`, an environment
 variable named `RAIS_PLUGINS`, or a command-line flag, `--plugins`.  However
@@ -23,10 +23,6 @@ General behavior of plugins:
 
 - Plugin patterns that don't start with a slash are loaded from within a
   "plugins" directory which lives alongside the `rais-server` binary
-  - The example plugins work in this way: when `make plugins` is run, the
-    plugins are generated in `./bin/plugins/*.so`, whereas the server binary is
-    `./bin/rais-server`.  If your plugins pattern is `*.so`, you'll load all
-    plugins when RAIS starts.
 - Plugin files must have the `.so` extension
 - Plugin order matters!
   - When a plugin pattern matches multiple files (e.g., `Plugins="*.so"`),
@@ -46,8 +42,8 @@ General behavior of plugins:
 Out-of-the-box plugins
 ---
 
-The Plugins may be built all at once (`make plugins`) or individually
-(e.g., `make bin/plugins/s3-images.so`).
+Other than the JSON Tracer, all plugins must be built individually (e.g., `make
+bin/plugins/datadog.so`).
 
 ### JSON Tracer
 
