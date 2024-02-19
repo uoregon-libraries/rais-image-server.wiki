@@ -27,6 +27,15 @@ of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - `golint` has been deprecated, so we've replaced it with
   [`revive`][revive-github]. You will have to install this if you want to do
   development work.
+- The "datadog" plugin is no longer built in a default `make` run. If you need
+  this in your projects you'll have to manually build it.
+
+### Migration
+
+- Install [`revive`][revive-github] if you do development work
+- If you used the datadog plugin you'll have to compile it manually now, e.g.,
+  `make bin/plugins/datadog.so`. If you used the Docker image, datadog is still
+  built there.
 
 [revive-github]: <https://github.com/mgechev/revive>
 
