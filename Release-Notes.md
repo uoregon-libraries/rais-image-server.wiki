@@ -7,6 +7,25 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+4.1.4
+-----
+
+### Fixed
+
+- Dependencies updated to deal with minor security issues. This isn't an
+  "UPGRADE NOW ZOMG" moment, as it appears none of the security issues were
+  terribly critical - mostly things like DoS attacks, which aren't hard to do
+  against a IIIF server anyway, if somebody is so inclined.
+- s3demo was fixed so it can actually be built again. D'oh!
+
+### Changed
+
+- RAIS now should always report the version accurately, as the version is
+  injected at compile time, and always requires `.git` metadata to be present.
+  Even when a tag isn't created, the version data will be more useful as it
+  will give you information about the commit itself (using `git describe
+  --tags`).
+
 4.1.3
 -----
 
