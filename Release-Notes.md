@@ -1,5 +1,4 @@
-Release notes
-=====
+# Release notes
 
 The top of this file contains the latest stable release and relevant notes
 about what has changed since the previous release.
@@ -7,8 +6,22 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
-4.1.4
------
+## 4.2.0
+
+### Fixed
+
+- 16-bit color depth is now supported! That is, images with 16 bits *per
+  channel*: 16 bits per pixel for grayscale, 48 bpp for RGB, and 64 bpp for
+  RGBA. Not 16 bits total.
+
+### Changed
+
+- Docker compose files and instructions updated to reflect compose v2 (plugin
+  rather than the old standalone docker-compose service). See the [compose
+  migration docs](https://docs.docker.com/compose/releases/migrate/) for
+  details on what this might mean for your setup.
+
+## 4.1.4
 
 ### Fixed
 
@@ -26,8 +39,7 @@ of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
   will give you information about the commit itself (using `git describe
   --tags`).
 
-4.1.3
------
+## 4.1.3
 
 ### Fixed
 
@@ -58,16 +70,14 @@ of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 [revive-github]: <https://github.com/mgechev/revive>
 
-4.1.1
------
+## 4.1.1
 
 ### Fixed
 
 - RAIS no longer crashes on termination, so plugins can now run their Teardown
   method successfully again
 
-4.1.0
------
+## 4.1.0
 
 ImageMagick fixes
 
@@ -88,8 +98,7 @@ ImageMagick fixes
   no value outside of the RAIS codebase.  I think the risk of this breaking
   others' code is zero.  Still, I'm not super happy to do this.
 
-4.0.2
------
+## 4.0.2
 
 v4.0.2 fixes a Catalina build bug and some minor issues
 
@@ -106,8 +115,7 @@ v4.0.2 fixes a Catalina build bug and some minor issues
 - Docker builds no longer namespace the build images, since those aren't
   generally useful to publish
 
-4.0.1
------
+## 4.0.1
 
 v4.0.1 fixes some minor issues
 
@@ -120,8 +128,7 @@ v4.0.1 fixes some minor issues
   in the Dockerfile
 - Local docker builds are now named more consistently with dockerhub images
 
-4.0.0
------
+## 4.0.0
 
 v4.0.0 makes several major changes that significantly affect
 backward-compatibility for some users.  Stick with 3.3.x if you need these
@@ -228,8 +235,7 @@ features.
   - The new `SchemeMap` config setting may be useful if you only needed simple
     transformations of the id
 
-Release 3.3.1
------
+## 3.3.1
 
 Small but important hotfixes:
 
@@ -241,8 +247,7 @@ Small but important hotfixes:
   invalid, so it now uses one I expect to be more stable
 - Docker builds now work again
 
-Release 3.3.0
------
+## 3.3.0
 
 Release 3.3.0 includes a bunch of minor improvements:
 
@@ -271,8 +276,7 @@ open-source JP2 tile server also the smallest!  If you wanted to take the
 Docker version of RAIS for a spin, this image will get you up and running in no
 time.
 
-Release 3.2.1
------
+## 3.2.1
 
 **Note**: Due to a misconfiguration, 3.2.0 and 3.2.1 are the same codebase, but
 3.2.1 bumped the Docker image to use Fedora 29 as its base.
@@ -288,8 +292,7 @@ first place.
 An example form that posts a purge to RAIS can be seen in the S3 demo:
 https://github.com/uoregon-libraries/rais-image-server/blob/main/docker/s3demo/admin.go.html#L13-L34
 
-Release 3.1.1
------
+## 3.1.1
 
 **Note**: Due to a mistaken version bump, 3.1.0 doesn't exist.
 
@@ -347,8 +350,7 @@ Other miscellaneous changes:
 - RAIS now reports image decoding errors without trying to send the HTTP headers twice
 - OpenJPEG debugging has been removed - it was far too chatty even for debug info
 
-Release 3.0.0
------
+## 3.0.0
 
 RAIS 3.0.0 marks one of the biggest changes RAIS has seen to date!
 
@@ -392,18 +394,15 @@ Other fixes:
 - Small improvements to various bits of code to reduce errors and improve
   developers' experiences
 
-Release 2.11.2
------
+## 2.11.2
 
 Another very minor release: fixed issues with the local docker demo
 
-Release 2.11.1
------
+## 2.11.1
 
 Very minor release: fixed version number and some documentation issues
 
-Release 2.11.0
------
+## 2.11.0
 
 Major changes:
 
@@ -436,44 +435,37 @@ Minor / backend changes:
 - Slightly better logging
 - Minor code refactor
 
-Release 2.10.1
------
+## 2.10.1
 
 - Fixed memory leak due to mistake in openjpeg API usage
 
-Release 2.10.0
------
+## 2.10.0
 
 - Changed OpenJPEG interfacing to fix incompatibility with OpenJPEG 2.3.0
 - Upgraded Docker image to use Fedora 27, which has OpenJPEG 2.3.0, improving performance significantly
 - Minor "housekeeping" to clean up code and improve testing and benchmarking
 - Sample deploy script is now based on RHEL 7
 
-Release 2.9.1
------
+## 2.9.1
 
 - Adds ability to filter logging by severity
 
-Release 2.9.0
------
+## 2.9.0
 
 - Adds a timeout for HTTP connections to (hopefully) avoid "accept4: too many
   open files" errors when things get too slow or networks drop temporarily
 - Updates the build environment to use Go 1.9.2
 - Improves the apache Open Seadragon / DeepZoom test container setup
 
-Release 2.8.1
------
+## 2.8.1
 
 - Fixes errors when a viewer uses URL query parameters
 
-Release 2.8.0
------
+## 2.8.0
 
 - Adds experimental support for handling the DeepZoom protocol
 
-Release 2.7.2
------
+## 2.7.2
 
 - Un-fixes tile caching to avoid huge delays when Open Seadragon pulls the initial thumbnails
 
@@ -482,19 +474,16 @@ may not be desired.  It's a necessary evil, however, as huge JP2s can take 30
 seconds or more when Open Seadragon insists on pulling 5-10 lower-resolution
 thumbnails before it will start working.
 
-Release 2.7.1
------
+## 2.7.1
 
 - Fixes tile caching to be significantly more selective about what is considered a tile
 
-Release 2.7
------
+## 2.7
 
 - Adds a new option to /etc/rais.toml for caching tiles in memory
 - Uses Go 1.6.3 for Docker build
 
-Release 2.6
------
+## 2.6
 
 Major changes:
 
@@ -513,29 +502,24 @@ Back-end improvements:
 - The build system now uses [gb](https://getgb.io/)
 - Visiting the server URL + "/version" will report the current version of RAIS
 
-Release 2.5
------
+## 2.5
 
 - Adds docker support for production and development
 - Removes the test which pulled huge JP2s from an external site
 
-Release 2.4
------
+## 2.4
 
 - Improves JP2 library detection when building with `-tags jp2`
 
-Release 2.3
------
+## 2.3
 
 - Fixes HUGE memory leak when handling pyramidal TIFFs
 
-Release 2.2
------
+## 2.2
 
 - Fixes bug with IIIF requests on non-JP2 sources
 
-Release 2.1
------
+## 2.1
 
 - Adds ImageMagick bindings for significantly faster TIFF decoding
 - Makes JP2 support optional, off by default
@@ -544,8 +528,7 @@ Release 2.1
 - Removes annoying JP2 logging
 - Makes it easier to register different backends for various image types
 
-Release 2.0
------
+## 2.0
 
 - Adds TIFF, JPG, PNG, and GIF support for source images (instead of just JP2)
 - Adds PNG, GIF, and TIFF to output encoding options (instead of just JPG)
@@ -558,8 +541,7 @@ Release 2.0
 - Now IIIF level 2 compliant
 - Lots of formatting and lint fixes, and better testing
 
-Release 1.0
------
+## 1.0
 
 - Initial stable release under the RAIS name
 - Initial stable release of IIIF features
