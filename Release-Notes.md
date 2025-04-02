@@ -6,6 +6,13 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## In-dev
+
+### Changed
+
+- `revive` is now declared in the `go.mod` so that you don't have to manually
+  install it, and the version will always be consistent for all developers.
+
 ## 4.2.0
 
 ### Fixed

@@ -25,7 +25,6 @@ for RAIS's requirements.  As of v3.3.0, however, the dependencies are very
 minimal:
 
 - [Install Go](https://golang.org/dl/)
-- Install revive: `go install github.com/mgechev/revive@latest`
 - Install openjpeg, e.g., on RHEL 7: `yum install -y openjpeg2-devel`
 
 ### Compile
