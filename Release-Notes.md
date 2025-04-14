@@ -6,12 +6,32 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
-## In-dev
+## 4.2.1
+
+### Added
+
+- New `make` target to do a quick security audit: `make audit`. This uses
+  `govulncheck`, which can identify actual security issues rather than spewing
+  a bunch of false positives, because it checks if vulnerable code paths are
+  actually used.
+
+### Fixed
+
+- When a system doesn't have a C compiler (for the RAIS-to-openjpeg bindings),
+  `make` now fails with a much clearer message.
+- The example systemd service includes restart directives so that if something
+  kills RAIS it will attempt to restart. Critical for low-resource systems /
+  shared servers where the OOM killer can start terminating things randomly.
 
 ### Changed
 
-- `revive` is now declared in the `go.mod` so that you don't have to manually
-  install it, and the version will always be consistent for all developers.
+- `revive` is now declared as a tool in `go.mod` so that you don't have to
+  manually install it, and the version will always be consistent for all
+  developers. This also avoids the problem where installing on a new system
+  grabs the latest version of `revive`, which often adds new default linters
+  that... are often not what you want.
+  - Unfortunately the version we pinned is new, and does exactly this, so
+    linting fails for now, but on very minor things.
 
 ## 4.2.0
 
