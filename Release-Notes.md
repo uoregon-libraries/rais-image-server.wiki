@@ -6,6 +6,14 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## 4.2.3
+
+Security updates, nothing that really affected us significantly anyway.
+
+## 4.2.2
+
+The S3 demo is working! But it'll probably fall out of sync again soon 😢
+
 ## 4.2.1
 
 ### Added
