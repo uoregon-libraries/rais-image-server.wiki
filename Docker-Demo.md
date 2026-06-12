@@ -11,7 +11,8 @@ Usage
 ---
 
 You can run a quick demo simply by running `docker-compose up` from this
-project's root.  This will download the latest RAIS from dockerhub, but once
+project's root.  This will download the latest RAIS from the GitHub Container
+Registry, but once
 it's complete, you can visit `http://localhost` (or configure a custom URL via
 `export URL=http://...` [**before** starting up the stack] if you can't use
 "localhost" for some reason).

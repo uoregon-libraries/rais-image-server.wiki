@@ -112,9 +112,10 @@ environment.
    RAIS_PLUGINS=json-tracer.so
    ```
 
-### Dockerhub
+### GitHub Container Registry
 
-If you pull RAIS from [Dockerhub](https://hub.docker.com/r/uolibraries/rais/),
+If you pull RAIS from the
+[GitHub Container Registry](https://github.com/uoregon-libraries/rais-image-server/pkgs/container/rais),
 please note that you'll be getting the latest *stable* version.  It may not
 have the same features as the development version.  You can look at the latest
 stable version in github by browsing
@@ -133,7 +134,7 @@ docker run -d \
   -e RAIS_TILEPATH="/var/local/images" \
   -p 12415:12415 \
   -v $(pwd)/docker/images:/var/local/images \
-  uolibraries/rais
+  ghcr.io/uoregon-libraries/rais
 
 # If you want to use a config file rather than the environment variables, you
 # might use this instead:
@@ -143,7 +144,7 @@ docker run -d \
   -p 12415:12415 \
   -v $(pwd)/docker/images:/var/local/images \
   -v $(pwd)/rais-example.toml:/etc/rais.toml \
-  uolibraries/rais
+  ghcr.io/uoregon-libraries/rais
 ```
 
 *The various configuration options are documented in the repository's
@@ -162,6 +163,6 @@ You can also build an image locally via `make docker`.  This can take some time,
 can be helpful if you need to manually build the codebase for development or if
 you simply want to use a branch other than main.
 
-The image you build will be named "uolibraries/rais:latest-indev".  Use that
-instead of "uolibraries/rais" in the commands above, and make sure you use a
-docker-compose override that specifies that image.
+The image you build will be named "uolibraries/rais:dev".  Use that
+instead of "ghcr.io/uoregon-libraries/rais" in the commands above, and make
+sure you use a docker-compose override that specifies that image.

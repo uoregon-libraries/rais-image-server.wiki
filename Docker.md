@@ -12,9 +12,10 @@ Choosing your image
 Make sure you use the best image (docker image, not JP2 image) for your needs,
 or build your own if you need to modify code, change plugins, etc.
 
-### Fedora
+### Debian
 
-This is the default image when you pull `uolibraries/rais` from Docker hub.  It
+This is the default image when you pull `ghcr.io/uoregon-libraries/rais` from
+the GitHub Container Registry.  It
 includes the ImageMagick processing plugin (so image sources can be JPG, PNG,
 TIFF, and GIF) as well as the other standard plugins.
 
@@ -32,13 +33,12 @@ a custom image that's targeted to your precise needs.
 
 ### Custom images
 
-Speaking of custom images: while the Docker images available on
-[dockerhub](https://cloud.docker.com/u/uolibraries/repository/docker/uolibraries/rais).
+Speaking of custom images: while the Docker images available on the
+[GitHub Container Registry](https://github.com/uoregon-libraries/rais-image-server/pkgs/container/rais)
 should suffice for most use cases, you can easily build your own.  Simply clone
 the repository, modify `docker/Dockerfile` or (more likely)
 `docker/Dockerfile-alpine`, and run `make docker`.  Your new docker images will
-be known as `uolibraries/rais:latest-indev` and
-`uolibraries/rais:latest-alpine`.
+be known as `uolibraries/rais:dev` and `uolibraries/rais:dev-alpine`.
 
 The barebones nature of the Alpine image makes it a great starting point.
 
@@ -55,11 +55,11 @@ configuration file inside the container at `/etc/rais.toml`.
 **Make sure you mount in an images volume if you're using the filesystem for your image sources!**
 
 ```bash
-# Use the example config and fire up the 3.x alpine image:
+# Use the example config and fire up the 4.x alpine image:
 docker run --rm \
   -v "$(pwd)/docker/images":/var/local/images \
   -v "$(pwd)/rais-example.toml":/etc/rais.toml \
-  uolibraries/rais:4-alpine
+  ghcr.io/uoregon-libraries/rais:4-alpine
 
 # Use environment variables to override parts of the config file so you only
 # set up the tracer plugin and avoid all the others:
@@ -69,5 +69,5 @@ docker run --rm \
   -e "RAIS_PLUGINS=json-tracer.so" \
   -e "RAIS_TRACEROUT=/tmp/trace.json" \
   -e "RAIS_TRACERFLUSHSECONDS=90" \
-  uolibraries/rais:4
+  ghcr.io/uoregon-libraries/rais:4
 ```
