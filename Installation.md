@@ -163,6 +163,6 @@ You can also build an image locally via `make docker`.  This can take some time,
 can be helpful if you need to manually build the codebase for development or if
 you simply want to use a branch other than main.
 
-The image you build will be named "uolibraries/rais:dev".  Use that
-instead of "ghcr.io/uoregon-libraries/rais" in the commands above, and make
-sure you use a docker-compose override that specifies that image.
+The image you build will be named "rais:dev".  Use that instead of
+"ghcr.io/uoregon-libraries/rais" in the commands above, and make sure you use a
+docker-compose override that specifies that image.

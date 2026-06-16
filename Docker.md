@@ -38,7 +38,7 @@ Speaking of custom images: while the Docker images available on the
 should suffice for most use cases, you can easily build your own.  Simply clone
 the repository, modify `docker/Dockerfile` or (more likely)
 `docker/Dockerfile-alpine`, and run `make docker`.  Your new docker images will
-be known as `uolibraries/rais:dev` and `uolibraries/rais:dev-alpine`.
+be known as `rais:dev` and `rais:dev-alpine`.
 
 The barebones nature of the Alpine image makes it a great starting point.
 
