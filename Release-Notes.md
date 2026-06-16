@@ -6,6 +6,46 @@ about what has changed since the previous release.
 Starting with release 4.0.0, this changelog is being updated to a loose version
 of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## 4.2.4
+
+### Added
+
+- RAIS now has CI via GitHub Actions: PRs get tested and run against a local
+  IIIF validator so stuff should break less.
+- We have a new ImageMagick decoder plugin (`imagick7-decoder`) for handling
+  non-JP2 formats on newer \*nix systems. We still don't recommend this if you
+  can get JP2 images. It's just *really* slow to serve massive (100 megapixel
+  or larger) images that aren't built for tiling and zooming.
+  - Note that the ImageMagick 6 plugin is still available, though it is likely
+    to be removed in the future.
+- Docker images are now built and pushed to the GitHub Container Registry
+  (ghcr.io) when a release is tagged. RAIS is *no longer publishing to Docker
+  hub*.
+
+### Fixed
+
+- Invalid IIIF rotation strings (e.g., `/random/`) are now properly rejected
+  with an error instead of being silently treated as a zero-degree rotation.
+- 16-bit images can rotate now!
+- The debian-based docker image builds correctly again: both image stages use
+  the same Debian base (Trixie) so the ImageMagick libraries stay in sync.
+- Performance regression from 4.2.0 on has been fixed; if you're running 4.2.0
+  or later, this release will be a big improvement.
+
+### Changed
+
+- Image scaling is much faster! Scaling isn't likely your bottleneck if you're
+  CPU-bound (reading huge TIFFs or decoding JP2s are more expensive), but it
+  can still be a massive gain in some cases.
+- Benchmarking is improved: `make bench` runs faster, reports memory use, and
+  covers edge cases that previously went unmeasured.
+
+### Migration
+
+- If you use docker hub images, migrate to ghcr for RAIS if you want to get any
+  future versions!
+  - `docker.io/uolibraries/rais` becomes `ghcr.io/uoregon-libraries/rais`
+
 ## 4.2.3
 
 Security updates, nothing that really affected us significantly anyway.
